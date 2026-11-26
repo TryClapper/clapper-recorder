@@ -25,7 +25,7 @@ import {
 } from "../toolbar/components/SVG";
 
 import RecordingTab from "./layout/RecordingTab";
-import VideosTab from "./layout/VideosTab";
+import ClapperVideos from "./layout/ClapperVideos";
 
 import SettingsMenu from "./layout/SettingsMenu";
 import InactiveSubscription from "./layout/InactiveSubscription";
@@ -98,8 +98,7 @@ const PopupContainer = (props) => {
     } else if (tab === "record" && !contentState.isLoggedIn) {
       setBadge(TempLogo);
     } else {
-      const avatar = contentState?.screenityUser?.avatar;
-      setBadge(avatar || ProfilePic);
+      setBadge(TempLogo); // Clapper: always the Clapper mark (no Screenity profile picture)
     }
 
     setContentState((prevContentState) => ({
@@ -119,8 +118,7 @@ const PopupContainer = (props) => {
     } else if (tab === "record" && !contentState.isLoggedIn) {
       setBadge(TempLogo);
     } else {
-      const avatar = contentState?.screenityUser?.avatar;
-      setBadge(avatar || ProfilePic);
+      setBadge(TempLogo); // Clapper: always the Clapper mark (no Screenity profile picture)
     }
   }, [
     contentState.isLoggedIn,
@@ -662,7 +660,7 @@ const PopupContainer = (props) => {
                   <RecordingTab shadowRef={props.shadowRef} />
                 </Tabs.Content>
                 <Tabs.Content className="TabsContent tl" value="dashboard">
-                  <VideosTab shadowRef={props.shadowRef} />
+                  <ClapperVideos />
                 </Tabs.Content>
               </Tabs.Root>
             )}

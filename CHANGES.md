@@ -47,3 +47,9 @@ Forked from Screenity at commit `e9abefc` (version 4.8.2), 2026-11-26.
 - Refused: the panel says which device, why it matters, how to allow it (Open settings), Try again; it checks
   again when you come back to the tab. Screenity's "Check your permissions" modal and its "Don't show again" are gone.
 - Cancelling the share picker says recording didn't start and what to pick.
+
+## Your videos
+
+- The panel's "Your videos" tab lists the 12 newest recordings in the signed-in workspace (picture, length,
+  Recorded / Polishing / Polished, when); each opens its page in Clapper, plus "See all in Clapper".
+  Replaces Screenity's local/cloud video list. The panel always shows the Clapper mark at the top.
