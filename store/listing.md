@@ -43,8 +43,8 @@ Polish (optional, uses Clapper credits)
 Recording, saving and sharing are free. Polishing uses credits: 10 for each started minute, shown first and
 charged only if it works.
 
-Clapper Recorder records only after you press Start, and only what you choose in Chrome's own prompt. It
-doesn't collect your browsing history.
+Clapper Recorder records only after you press Start, and only the tab you're on or the window or screen you
+choose in Chrome's own prompt. It doesn't collect your browsing history.
 
 Built on Screenity (GPLv3). Source code: https://github.com/TryClapper/clapper-recorder.
 

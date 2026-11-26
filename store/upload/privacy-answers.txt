@@ -1,0 +1,58 @@
+SINGLE PURPOSE
+Record the screen, camera and microphone, and save the recording to the user's Clapper workspace to share or polish.
+
+activeTab
+Know which tab the user is recording when they press Start, so the recording panel and camera bubble appear on that tab and the recording is named after its page title.
+
+storage
+Keep the user's Clapper sign-in, their recording settings (camera, microphone, countdown, etc.) and the recording itself on the computer until it has been uploaded to Clapper.
+
+unlimitedStorage
+Screen recordings are large (often hundreds of MB). The recording is kept on the computer until its upload to Clapper finishes, so a long recording isn't lost if the default storage limit is reached.
+
+downloads
+Let the user download a copy of their recording to their computer from the extension's editor.
+
+tabs
+Find the tab being recorded, open the recording's page in Clapper after Stop, and open Clapper's sign-in page in a new tab.
+
+tabCapture
+Record the current tab's picture and sound when the user chooses "This tab" and presses Start.
+
+scripting
+Show the recording panel, camera bubble, countdown and drawing tools on the page the user is recording. The extension doesn't read or collect page content.
+
+system.display
+Pick the right screen and size the recording correctly when the user has more than one monitor.
+
+power
+Keep the computer from sleeping while a recording is in progress, so the recording isn't cut off.
+
+offscreen
+Run the recorder in an offscreen document so recording continues while the user switches tabs or windows.
+
+desktopCapture
+Record a window or the whole screen when the user chooses "Screen" and picks what to share in Chrome's own prompt.
+
+alarms
+Run the recording timer and the optional time limit the user sets, and keep the background process awake during a recording.
+
+clipboardWrite
+Copy a recording's share link to the clipboard when the user clicks Copy link.
+
+HOST PERMISSION
+The user can record any website, so the extension needs to show its recording panel, camera bubble and drawing tools (arrows, text, click highlights, blur) on whatever page they choose to record. It only does this after the user opens the extension. It doesn't read, collect or send page content or browsing history.
+
+REMOTE CODE
+No, I am not using remote code. All code is in the package.
+
+DATA USAGE - tick these three:
+[x] Personally identifiable information  (name and email from the Clapper sign-in)
+[x] Authentication information           (the Clapper sign-in token, kept on the computer)
+[x] Website content                      (the recordings the user makes: screen images, video and sound)
+Leave the other six unticked.
+
+CERTIFY - tick all three boxes.
+
+PRIVACY POLICY URL
+https://tryclapper.co/privacy
