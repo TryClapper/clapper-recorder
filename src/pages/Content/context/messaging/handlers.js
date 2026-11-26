@@ -912,13 +912,18 @@ export const setupHandlers = () => {
       pipEnded: false,
       pipActive: false,
     }));
-    // Cancelling the picker is a choice, not a failure.
+    // Cancelling the picker is a choice, not a failure; Clapper says what happened and how to go on.
     if (
       message?.error === "cancel-modal" &&
       /permission denied|notallowederror|user cancelled/i.test(
         String(message?.why || ""),
       )
     ) {
+      getState()?.openToast?.(
+        "Recording didn't start: nothing was chosen to share. Press Start recording and pick a tab, window or screen, then Share.",
+        () => {},
+        7000,
+      );
       return;
     }
     const state = getState();

@@ -282,3 +282,57 @@
     background: #fefeff;
   }
 }
+
+// Clapper: camera / microphone refused
+.clapper-permission {
+  margin: $spacing-02 0 $spacing-03;
+  padding: 14px;
+  border-radius: $container-border-radius;
+  background: #fff7f2;
+  box-shadow: inset 0 0 0 1px rgba(242, 107, 29, 0.28);
+  color: #1d1f23;
+  text-align: left;
+}
+.clapper-permission-title {
+  font-family: "Clapper-Bold", sans-serif;
+  font-size: 13.5px;
+  line-height: 1.35;
+}
+.clapper-permission-text {
+  margin: 4px 0 0;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: #5b616b;
+}
+.clapper-permission-steps {
+  margin: 8px 0 0;
+  padding-left: 18px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: #3c4048;
+  list-style: decimal;
+  li { margin: 1px 0; }
+  strong { font-family: "Clapper-Medium", sans-serif; font-weight: normal; color: #1d1f23; }
+}
+.clapper-permission-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+  button {
+    flex: 1;
+    height: 34px;
+    border-radius: 9px;
+    font-family: "Clapper-Medium", sans-serif;
+    font-size: 13px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+  button:focus-visible { outline: 3px solid rgba(242, 107, 29, 0.35); outline-offset: 1px; }
+}
+.clapper-permission-primary { background: #f26b1d; color: #fff; border: 1px solid #f26b1d; }
+.clapper-permission-primary:hover { background: #e05f14; }
+.clapper-permission-secondary { background: #fff; color: #1d1f23; border: 1px solid #d3d6dc; }
+.clapper-permission-secondary:hover { background: #f4f5f7; }

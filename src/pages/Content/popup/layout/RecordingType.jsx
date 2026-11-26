@@ -10,6 +10,7 @@ import TooltipWrap from "../components/TooltipWrap";
 
 import BackgroundEffects from "../components/BackgroundEffects";
 import ApiIssueWarning from "../components/ApiIssueWarning";
+import PermissionHelp from "../components/PermissionHelp";
 import TeleprompterRow from "../../teleprompter/TeleprompterRow";
 import { beginRecording } from "../../utils/beginRecording";
 
@@ -36,6 +37,8 @@ const RecordingType = (props) => {
   // When the page's Permissions-Policy blocks camera/mic, the "click the
   // address-bar icon" advice is wrong (the site blocks it, not the browser,
   // and the user can't grant it), so show a toast instead of the modal.
+  // Clapper: ask Chrome for the camera and microphone (its prompt shows if it still can); a refusal is
+  // explained by PermissionHelp above
   const openPermissionsModal = () => {
     if (contentState.sitePermissionsBlocked) {
       contentState.openWarning?.(
@@ -46,24 +49,7 @@ const RecordingType = (props) => {
       );
       return;
     }
-    if (typeof contentState.openModal !== "function") return;
-    contentState.openModal(
-      chrome.i18n.getMessage("permissionsModalTitle"),
-      chrome.i18n.getMessage("permissionsModalDescription"),
-      chrome.i18n.getMessage("permissionsModalReview"),
-      chrome.i18n.getMessage("permissionsModalDismiss"),
-      () => {
-        chrome.runtime.sendMessage({
-          type: "extension-media-permissions",
-        });
-      },
-      () => {},
-      chrome.runtime.getURL("assets/helper/permissions.webp"),
-      chrome.i18n.getMessage("learnMoreDot"),
-      URL2,
-      true,
-      false
-    );
+    setContentState((prev) => ({ ...prev, permissionsAsk: (prev.permissionsAsk || 0) + 1 }));
   };
 
   useEffect(() => {
@@ -160,7 +146,8 @@ const RecordingType = (props) => {
             </div>
           </div>
         )}
-      {!contentState.cameraPermission && (
+      <PermissionHelp />
+      {!contentState.cameraPermission && !contentState.cameraRefused && (
         <button className="permission-button" onClick={openPermissionsModal}>
           <img src={CameraOffBlue} />
           <span>{chrome.i18n.getMessage("allowCameraAccessButton")}</span>
@@ -195,7 +182,7 @@ const RecordingType = (props) => {
           </div>
         )}
 
-      {!contentState.microphonePermission && (
+      {!contentState.microphonePermission && !contentState.microphoneRefused && (
         <button className="permission-button" onClick={openPermissionsModal}>
           <img src={MicOffBlue} />
           <span>{chrome.i18n.getMessage("allowMicrophoneAccessButton")}</span>

@@ -29,6 +29,7 @@ import CursorModes from "./utils/CursorModes";
 import { contentStateContext } from "./context/ContentState";
 
 import { startClickTracking } from "./cursor/trackClicks";
+import { isSignedInToClapper, onClapperAccount } from "./utils/clapperSession";
 
 const RecordingLoader = () => {
   const label = chrome.i18n.getMessage("preparingLabel") || "Preparing...";
@@ -256,6 +257,9 @@ const Wrapper = () => {
     }));
   }, [regionCaptureRef.current]);
 
+  const [signedIn, setSignedIn] = useState(isSignedInToClapper());
+  useEffect(() => onClapperAccount((a) => setSignedIn(Boolean(a))), []);
+
   // The iframe unmounts with the popup, so drop the loaded flag with it.
   // Otherwise the next open would post into a window that hasn't loaded yet.
   useEffect(() => {
@@ -273,6 +277,8 @@ const Wrapper = () => {
     if (!contentState.showExtension) return;
     if (!contentState.permissionsLoaded) return;
     if (!permissionsRef.current) return;
+    // Clapper: sign in first; camera and microphone are asked for only once signed in
+    if (!signedIn) return;
 
     const startCount = contentStateRef.current.permissionsResponses || 0;
     let attempts = 0;
@@ -308,6 +314,29 @@ const Wrapper = () => {
     contentState.showExtension,
     contentState.permissionsLoaded,
     contentState.showPopup,
+    signedIn,
+    contentState.permissionsAsk,
+  ]);
+
+  // Clapper: back on this tab after allowing camera or microphone in Chrome's settings: check again
+  useEffect(() => {
+    if (!contentState.showExtension || !signedIn) return;
+    if (!contentState.cameraRefused && !contentState.microphoneRefused) return;
+    const again = () => {
+      if (document.visibilityState !== "visible") return;
+      setContentState((prev) => ({ ...prev, permissionsAsk: (prev.permissionsAsk || 0) + 1 }));
+    };
+    window.addEventListener("focus", again);
+    document.addEventListener("visibilitychange", again);
+    return () => {
+      window.removeEventListener("focus", again);
+      document.removeEventListener("visibilitychange", again);
+    };
+  }, [
+    contentState.showExtension,
+    signedIn,
+    contentState.cameraRefused,
+    contentState.microphoneRefused,
   ]);
 
   useEffect(() => {

@@ -62,7 +62,7 @@ const Recorder = () => {
         cameraPermission.state === "granted" ||
         microphonePermission.state === "granted"
       ) {
-        enumerateDevices(
+        await enumerateDevices(
           cameraPermission.state === "granted",
           microphonePermission.state === "granted"
         );
@@ -75,7 +75,7 @@ const Recorder = () => {
       // to enumerateDevices, which tries each kind on its own.
       await enumerateDevices(true, true);
     } catch (err) {
-      enumerateDevices();
+      await enumerateDevices();
     }
   };
 
@@ -104,6 +104,10 @@ const Recorder = () => {
     let camOk = false;
     let micOk = false;
     let lastError = null;
+    // Clapper: which devices the person refused (as opposed to missing or busy), so the panel can say how to allow them
+    const refused = (e) => e?.name === "NotAllowedError" || e?.name === "SecurityError";
+    let camRefused = false;
+    let micRefused = false;
 
     if (camGranted && micGranted) {
       const { stream, error } = await openStream({ audio: true, video: true });
@@ -119,6 +123,10 @@ const Recorder = () => {
     // A combined request fails outright when either device is missing or busy,
     // so retry each kind alone. A denial covers both, so skip re-asking.
     const denied = lastError?.name === "NotAllowedError";
+    if (denied) {
+      camRefused = camGranted;
+      micRefused = micGranted;
+    }
 
     if (camGranted && !camOk && !denied) {
       const { stream, error } = await openStream({ video: true });
@@ -127,6 +135,7 @@ const Recorder = () => {
         camOk = true;
       } else {
         lastError = error || lastError;
+        camRefused = refused(error);
       }
     }
     if (micGranted && !micOk && !denied) {
@@ -136,6 +145,7 @@ const Recorder = () => {
         micOk = true;
       } else {
         lastError = error || lastError;
+        micRefused = refused(error);
       }
     }
 
@@ -169,6 +179,7 @@ const Recorder = () => {
       devicesInfo.some((device) => device.kind === kind && device.label);
     camOk = camOk || (camGranted && hasLabels("videoinput"));
     micOk = micOk || (micGranted && hasLabels("audioinput"));
+    const refusedNow = { camera: !camOk && camRefused, microphone: !micOk && micRefused };
 
     streams.forEach((stream) => stream.getTracks().forEach((t) => t.stop()));
 
@@ -177,6 +188,7 @@ const Recorder = () => {
         type: "screenity-permissions",
         success: false,
         error: lastError?.name || "unknown",
+        refused: refusedNow,
       });
       return;
     }
@@ -201,15 +213,23 @@ const Recorder = () => {
       videoinput: videoinput,
       cameraPermission: camOk,
       microphonePermission: micOk,
+      refused: refusedNow,
     });
   };
 
+  let checking = false;
   const onMessage = (message, sender) => {
     // sender.tab is only unset when the background relayed this (see
     // relayToSenderTab); a direct broadcast may be another tab's request.
     if (sender?.tab) return;
     if (message.type === "screenity-get-permissions") {
-      checkPermissions();
+      // Clapper: one check at a time. While Chrome's camera/mic question is open the check hasn't answered,
+      // and a second request would ask the person again.
+      if (checking) return;
+      checking = true;
+      Promise.resolve(checkPermissions()).finally(() => {
+        checking = false;
+      });
     }
   };
 

@@ -1244,6 +1244,8 @@ const ContentState = (props) => {
             : videoInput,
         cameraPermission: cameraPermission,
         microphonePermission: microphonePermission,
+        cameraRefused: Boolean(data.refused?.camera),
+        microphoneRefused: Boolean(data.refused?.microphone),
         // Wrapper watches this to know its request was answered.
         permissionsResponses: (prevContentState.permissionsResponses || 0) + 1,
       }));
@@ -1328,6 +1330,8 @@ const ContentState = (props) => {
         ...prevContentState,
         cameraPermission: false,
         microphonePermission: false,
+        cameraRefused: Boolean(data?.refused?.camera),
+        microphoneRefused: Boolean(data?.refused?.microphone),
         // A settled refusal is still an answer. Without it the Wrapper retry
         // reads the iframe as never having replied and re-runs the prompt.
         permissionsResponses: PERMISSION_TERMINAL_ERRORS.has(data?.error)
@@ -1345,23 +1349,8 @@ const ContentState = (props) => {
             "VideoOffIcon",
             10000
           );
-        } else {
-          contentStateRef.current.openModal(
-            chrome.i18n.getMessage("permissionsModalTitle"),
-            chrome.i18n.getMessage("permissionsModalDescription"),
-            chrome.i18n.getMessage("permissionsModalDismiss"),
-            chrome.i18n.getMessage("permissionsModalNoShowAgain"),
-            () => {},
-            () => {
-              noMorePermissions();
-            },
-            chrome.runtime.getURL("assets/helper/permissions.webp"),
-            chrome.i18n.getMessage("learnMoreDot"),
-            URL2,
-            true,
-            false
-          );
         }
+        // Clapper: a refusal is explained in the panel itself (PermissionHelp), with how to allow it
       }
     }
   };
