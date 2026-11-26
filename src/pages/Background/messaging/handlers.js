@@ -2039,12 +2039,12 @@ export const setupHandlers = () => {
 
   registerMessage("review-screenity", () =>
     createTab(
-      "https://chrome.google.com/webstore/detail/screenity-screen-recorder/kbbdabhdfibnancpjfhlkhafgdilcnji/reviews",
+      "https://tryclapper.co/recorder",
       true,
     ),
   );
   registerMessage("follow-twitter", () =>
-    createTab("https://alyssax.substack.com/", true),
+    createTab("https://tryclapper.co/", true),
   );
   registerMessage("pricing", (message) => {
     const source =
@@ -2052,7 +2052,7 @@ export const setupHandlers = () => {
         ? message.source
         : "extension";
     return createTab(
-      `https://screenity.io/?ref=${encodeURIComponent(source)}`,
+      "https://tryclapper.co/",
       true,
     );
   });
@@ -2075,7 +2075,7 @@ export const setupHandlers = () => {
     ),
   );
   registerMessage("join-waitlist", () =>
-    createTab("https://tally.so/r/npojNV", true),
+    createTab("https://tryclapper.co/", true),
   );
   registerMessage("chrome-update-info", () =>
     createTab(
@@ -2097,7 +2097,7 @@ export const setupHandlers = () => {
     ),
   );
   registerMessage("open-home", () =>
-    createTab("https://screenity.io/", true),
+    createTab("https://tryclapper.co/", true),
   );
   registerMessage("report-bug", async (message) => {
     const qs = await supportContextQuery({
@@ -2105,7 +2105,7 @@ export const setupHandlers = () => {
       source: "settings",
     });
     const zipParam = message?.zipBundled ? "&zipBundled=1" : "";
-    createTab(`https://tally.so/r/3ElpXq?${qs}${zipParam}`, true);
+    createTab("https://github.com/TryClapper/clapper-recorder/issues/new", true);
   });
   registerMessage("report-error", async (message) => {
     const errorCode = message?.errorCode || null;
@@ -2134,9 +2134,9 @@ export const setupHandlers = () => {
 
     const zipParam = message?.zipBundled ? "&zipBundled=1" : "";
     if (isLoggedIn) {
-      createTab(`https://tally.so/r/310MNg?extension=true&${qs}`, true);
+      createTab("https://github.com/TryClapper/clapper-recorder/issues/new", true);
     } else {
-      createTab(`https://tally.so/r/3ElpXq?feedbackType=Bug&${qs}${zipParam}`, true);
+      createTab("https://github.com/TryClapper/clapper-recorder/issues/new", true);
     }
   });
   registerMessage("clear-recordings", () => clearAllRecordings());
@@ -3252,7 +3252,7 @@ export const setupHandlers = () => {
       source: "settings",
       user: { name, email },
     });
-    const url = `https://tally.so/r/310MNg?extension=true&${qs}`;
+    const url = "https://github.com/TryClapper/clapper-recorder/issues/new";
     createTab(url, true);
   });
   registerMessage("check-banner-support", async (message, sendResponse) => {
@@ -3299,7 +3299,7 @@ export const setupHandlers = () => {
       includeRecordingState: true,
       source: "review-prompt",
     });
-    createTab(`https://tally.so/r/3ElpXq?${qs}`, true);
+    createTab("https://github.com/TryClapper/clapper-recorder/issues/new", true);
   });
   registerMessage("clear-recording-alarm", async () => {
     await chrome.alarms.clear("recording-alarm");

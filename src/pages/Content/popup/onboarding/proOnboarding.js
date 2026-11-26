@@ -338,7 +338,7 @@ const ensureDriverStyles = () => {
     }
     .driver-popover.ScreenityOnboardingPopover .driver-popover-description a,
     .ScreenityOnboardingPopover .driver-popover-description a {
-      color: #3b82f6 !important;
+      color: #f26b1d !important;
       text-decoration: none !important;
       cursor: pointer !important;
     }
@@ -364,7 +364,7 @@ const ensureDriverStyles = () => {
     }
     .driver-popover.ScreenityOnboardingPopover .driver-popover-footer .driver-popover-navigation-btns .driver-popover-next-btn,
     .ScreenityOnboardingPopover .driver-popover-footer .driver-popover-navigation-btns .driver-popover-next-btn {
-      background-color: var(--color-primary, #3b82f6) !important;
+      background-color: var(--color-primary, #f26b1d) !important;
       color: white !important;
       border: none !important;
     }

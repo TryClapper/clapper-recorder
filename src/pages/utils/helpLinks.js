@@ -1,18 +1,13 @@
-export const HELP_CENTER_URL = "https://screenity.io/help";
+// Clapper Recorder help: one page on tryclapper.co with a section per topic.
+export const HELP_CENTER_URL = "https://tryclapper.co/recorder";
 
 export const HELP_LINKS = {
-  technicalRequirements:
-    "https://screenity.io/help/get-started/what-are-the-technical-requirements-for-using-screenity",
-  permissionsWhy:
-    "https://screenity.io/help/get-started/why-does-screenity-ask-for-permissions",
-  permissionsGrant:
-    "https://screenity.io/help/troubleshooting/how-to-grant-screenity-permission-to-record-your-camera-and-microphone",
-  memoryLimit:
-    "https://screenity.io/help/troubleshooting/what-does-memory-limit-reached-mean-when-recording",
-  editingLimit:
-    "https://screenity.io/help/editing/why-is-editing-disabled-on-long-videos-by-default",
-  trimAndCut:
-    "https://screenity.io/help/editing/how-to-cut-trim-or-mute-parts-of-your-video",
-  hideToolbar: "https://screenity.io/help/recording/how-to-hide-the-toolbar",
-  contactSupport: "https://screenity.io/help/support/contact-support",
+  technicalRequirements: "https://tryclapper.co/recorder#requirements",
+  permissionsWhy: "https://tryclapper.co/recorder#permissions",
+  permissionsGrant: "https://tryclapper.co/recorder#camera-and-microphone",
+  memoryLimit: "https://tryclapper.co/recorder#memory-limit",
+  editingLimit: "https://tryclapper.co/recorder#long-videos",
+  trimAndCut: "https://tryclapper.co/recorder#trim-and-cut",
+  hideToolbar: "https://tryclapper.co/recorder#hide-the-toolbar",
+  contactSupport: "https://tryclapper.co/recorder#contact",
 };

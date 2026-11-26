@@ -28,7 +28,7 @@ const RadialMenu = (props) => {
   // Colors in menu
   const [colors, setColors] = useState([
     { color: "#FED252", label: "Yellow" },
-    { color: "#4597F7", label: "Blue" },
+    { color: "#f78a26", label: "Blue" },
     { color: "#F24822", label: "Red" },
     { color: "#FFFFFF", label: "White" },
     { color: "#201F1D", label: "Black" },

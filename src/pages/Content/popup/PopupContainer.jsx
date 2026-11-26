@@ -508,7 +508,7 @@ const PopupContainer = (props) => {
                       : "100%",
                   filter:
                     tab === "record" && !contentState.isLoggedIn
-                      ? "drop-shadow(rgba(86, 123, 218, 0.35) 0px 4px 11px) drop-shadow(rgba(53, 87, 98, 0.2) 0px 4px 10px)"
+                      ? "drop-shadow(rgba(242, 107, 29, 0.35) 0px 4px 11px) drop-shadow(rgba(53, 87, 98, 0.2) 0px 4px 10px)"
                       : "none",
                   userSelect: "none",
                   pointerEvents: "none",

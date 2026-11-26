@@ -39,10 +39,10 @@ const CSS = `
 .ht-foot-text { flex: 1 1 200px; font-size: 12px; line-height: 1.45; color: #6e7684; }
 .ht-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-left: auto; }
 .ht-btn { all: unset; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; height: 35px; padding: 0 15px; border-radius: 30px; font-size: 14px; line-height: 1; font-weight: 500; font-family: Satoshi-Medium, sans-serif; white-space: nowrap; cursor: pointer; }
-.ht-btn:focus-visible { box-shadow: 0px 0px 0px 2px rgba(48, 128, 248, 0.5); }
+.ht-btn:focus-visible { box-shadow: 0px 0px 0px 2px rgba(242, 107, 29, 0.5); }
 .ht-btn[disabled] { opacity: .5; cursor: default; }
-.ht-blue { background: rgba(48, 128, 248, 0.1); color: #3080f8; }
-.ht-blue:hover:not([disabled]) { background: rgba(48, 128, 248, 0.15); }
+.ht-blue { background: rgba(242, 107, 29, 0.1); color: #f26b1d; }
+.ht-blue:hover:not([disabled]) { background: rgba(242, 107, 29, 0.15); }
 .ht-red { background: rgba(247, 56, 90, 0.1); color: rgba(247, 56, 90, 1); }
 .ht-red:hover:not([disabled]) { background: rgba(247, 56, 90, 0.15); }
 .ht-grey { background: rgba(110, 118, 132, 0.1); color: #6e7684; }

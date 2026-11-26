@@ -43,7 +43,7 @@ const Setup = () => {
       {!setupComplete && (
         <div className="setupContainer">
           <div className="setupImage">
-            <img src={chrome.runtime.getURL("assets/helper/pin.gif")} />
+            <img src={chrome.runtime.getURL("assets/helper/pin.png")} />
           </div>
           <div className="setupText">
             <div className="setupEmoji">👋</div>
@@ -115,7 +115,7 @@ const Setup = () => {
 				}
 				a {
 					text-decoration: none!important;
-					color: #4C7DE2;
+					color: #f26b1d;
 				}
 
 

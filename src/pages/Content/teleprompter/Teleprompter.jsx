@@ -26,7 +26,7 @@ const FONT_STACK =
   '"Satoshi-Medium", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif';
 const SURFACE = "#1b1b1f";
 const HAIRLINE = "rgb(255 255 255 / 8%)";
-const PRIMARY = "#3080f8";
+const PRIMARY = "#f26b1d";
 
 const pill = {
   position: "absolute",

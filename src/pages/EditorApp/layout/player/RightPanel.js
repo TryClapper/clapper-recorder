@@ -17,6 +17,8 @@ import AudioUI from "../editor/AudioUI";
 
 import { ContentStateContext } from "../../context/ContentState";
 
+const DRIVE_SAVE = false;
+
 const RightPanel = () => {
   const [contentState, setContentState] = useContext(ContentStateContext);
   const contentStateRef = useRef(contentState);
@@ -862,6 +864,9 @@ const RightPanel = () => {
             <div className={styles.sectionTitle}>
               {chrome.i18n.getMessage("sandboxSaveTitle")}
             </div>
+            {/* Clapper Recorder: Google Drive save is off (it needs our own Google sign-in app) */}
+            {DRIVE_SAVE && (
+              <>
             {contentState.driveEnabled && (
               <div
                 className={styles.buttonLogout}
@@ -904,6 +909,8 @@ const RightPanel = () => {
                 </div>
               </div>
             </div>
+              </>
+            )}
           </div>
           <div className={styles.section}>
             <div className={styles.sectionTitle}>

@@ -30,14 +30,7 @@ const Content = () => {
         )}
       </div>
       {contentState.mode === "crop" && <HelpButton />}
-      {contentState.reviewPrompt ? (
-        <ReviewBanner />
-      ) : (
-        // While eligible for the review prompt (waiting on the interaction
-        // gate), reserve the slot so the Pro banner doesn't flash.
-        !contentState.reviewEligible &&
-        contentState.bannerSupport && <ProBanner />
-      )}
+      {/* Clapper Recorder: no review ask or Pro banner (Screenity-specific) */}
     </div>
   );
 };

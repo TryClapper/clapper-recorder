@@ -12,26 +12,26 @@ import {
 const CustomControls = (canvas) => {
   fabric.Object.prototype.set({
     transparentCorners: false,
-    borderColor: "#0D99FF",
+    borderColor: "#ffc24d",
     cornerColor: "#FFF",
     borderScaleFactor: 2,
     cornerStyle: "circle",
-    cornerStrokeColor: "#0D99FF",
+    cornerStrokeColor: "#ffc24d",
     borderOpacityWhenMoving: 1,
   });
 
   fabric.Textbox.prototype.set({
     transparentCorners: false,
-    borderColor: "#0D99FF",
+    borderColor: "#ffc24d",
     cornerColor: "#FFF",
     borderScaleFactor: 2,
     cornerStyle: "circle",
-    cornerStrokeColor: "#0D99FF",
+    cornerStrokeColor: "#ffc24d",
     borderOpacityWhenMoving: 1,
   });
 
-  canvas.selectionColor = "rgba(46, 115, 252, 0.11)";
-  canvas.selectionBorderColor = "rgba(98, 155, 255, 0.81)";
+  canvas.selectionColor = "rgba(242, 107, 29, 0.11)";
+  canvas.selectionBorderColor = "rgba(242, 107, 29, 0.81)";
   canvas.selectionLineWidth = 1.5;
 
   // Handle control
@@ -300,8 +300,8 @@ fabric.Object.prototype.set({
   borderOpacityWhenMoving: 1,
 });
 
-canvas.selectionColor = 'rgba(46, 115, 252, 0.11)';
-canvas.selectionBorderColor = 'rgba(98, 155, 255, 0.81)';
+canvas.selectionColor = 'rgba(242, 107, 29, 0.11)';
+canvas.selectionBorderColor = 'rgba(242, 107, 29, 0.81)';
 canvas.selectionLineWidth = 1.5;
 
 var img = document.createElement('img');

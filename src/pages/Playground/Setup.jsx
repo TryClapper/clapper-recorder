@@ -42,7 +42,7 @@ const Setup = () => {
 				}
 				a {
 					text-decoration: none!important;
-					color: #4C7DE2;
+					color: #f26b1d;
 				}
 				.setupLogo {
 					position: absolute;

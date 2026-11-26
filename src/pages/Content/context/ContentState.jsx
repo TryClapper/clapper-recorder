@@ -1401,7 +1401,7 @@ const ContentState = (props) => {
   }, []);
 
   const [contentState, setContentStateInternal] = useState({
-    color: "#4597F7",
+    color: "#f78a26",
     strokeWidth: 2,
     drawingMode: false,
     tool: "pen",

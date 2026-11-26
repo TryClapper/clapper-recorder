@@ -98,7 +98,7 @@ const Welcome = (props) => {
           </a>
           <a
             className="welcome-support"
-            href="https://alyssax.substack.com/"
+            href="https://tryclapper.co/"
             target="_blank"
             rel="noopener noreferrer"
           >
