@@ -61,6 +61,10 @@ const ClapperUpload = () => {
       try {
         sessionStorage.setItem(DONE_KEY, done.projectId);
       } catch {}
+      // It's in Clapper now, so the next recording mustn't warn that this one isn't saved.
+      try {
+        await chrome.runtime.sendMessage({ type: "recording-saved" });
+      } catch {}
       setStage("done");
       window.location.href = done.page;
     } catch (e) {

@@ -20,7 +20,7 @@
     "description": "Screen recording type label on popup"
   },
   "tabType": {
-    "message": "Tab area",
+    "message": "This tab",
     "description": "Tab area recording type label on popup"
   },
   "cameraType": {
