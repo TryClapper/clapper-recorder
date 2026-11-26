@@ -348,6 +348,9 @@ const config = {
                 );
             }
 
+            // Clapper: the Chrome Web Store build has no fixed key (the store assigns the ID)
+            if (process.env.CLAPPER_STORE === "1") delete manifest.key;
+
             return Buffer.from(JSON.stringify(manifest));
           },
         },

@@ -28,7 +28,6 @@ import { chunksStore } from "../recording/chunkHandler";
 import { openExistingChunksStore } from "../../CloudRecorder/recorderStorage/chooseChunksStore";
 import { destroySessionDir } from "../../CloudRecorder/recorderStorage/opfsKvStore";
 import { clearOfferBytes } from "../../CloudRecorder/localPlaybackRetention";
-import { handleSaveToDrive } from "../drive/handleSaveToDrive";
 import { addAlarmListener } from "../alarms/addAlarmListener";
 import { cancelRecording, handleDismiss } from "../recording/cancelRecording";
 import { handleDismissRecordingTab } from "../recording/discardRecording";
@@ -100,7 +99,6 @@ import {
   unsavedRetained,
 } from "../recording/recordingRetention";
 import { setMicActiveTab } from "../tabManagement/tabHelpers";
-import { handleSignOutDrive } from "../drive/handleSignOutDrive";
 import { loginWithWebsite } from "../auth/loginWithWebsite";
 import {
   getDiagnosticLog,
@@ -2086,7 +2084,6 @@ export const setupHandlers = () => {
   registerMessage("set-surface", (message) => setSurface(message));
   registerMessage("pip-ended", () => handlePip(false));
   registerMessage("pip-started", () => handlePip(true));
-  registerMessage("sign-out-drive", (message) => handleSignOutDrive(message));
   registerMessage("open-help", () =>
     createTab(HELP_CENTER_URL, true),
   );
@@ -2281,16 +2278,7 @@ export const setupHandlers = () => {
     setTabAutoDiscardableSafe(message, sender),
   );
 
-  registerMessage(
-    "save-to-drive",
-    async (message, sender) =>
-      await handleSaveToDrive(message, false, sender?.tab?.id ?? null),
-  );
-  registerMessage(
-    "save-to-drive-fallback",
-    async (message, sender) =>
-      await handleSaveToDrive(message, true, sender?.tab?.id ?? null),
-  );
+  // Clapper: no Google Drive (recordings save to Clapper), so no Drive messages and no identity permission
   registerMessage("request-download", (message) =>
     requestDownload(message.base64, message.title),
   );

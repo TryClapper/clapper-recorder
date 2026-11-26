@@ -48,7 +48,7 @@
     "description": "Extension name"
   },
   "extDesc": {
-    "message": "제한 없이 사용할 수 있는 최고의 무료 화면 녹화기입니다. 로그인이 필요하지 않으며 개인정보 보호에 친화적으로 화면을 녹화하고 주석을 추가하고 확대/축소하며 흐림 효과를 적용하고 비디오를 편집하세요.",
+    "message": "Record your screen, camera and voice. Each recording saves to Clapper with a share link, ready to polish into a product video.",
     "description": "Extension description"
   },
   "recordTab": {

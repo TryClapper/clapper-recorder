@@ -34,7 +34,8 @@
     "test:unit": "node --test tests/unit/*.test.mjs",
     "test:e2e": "playwright test --config tests/playwright.config.ts",
     "test:e2e:fast": "SCREENITY_E2E_HEADLESS=1 playwright test --config tests/playwright.config.ts",
-    "check:source": "node scripts/check-source-hygiene.mjs"
+    "check:source": "node scripts/check-source-hygiene.mjs",
+    "package:store": "cross-env NODE_ENV=production CLAPPER_STORE=1 CLAPPER_APP_BASE=https://app.tryclapper.co node utils/build.js && cd build && rm -f ../clapper-recorder-store.zip && zip -qr ../clapper-recorder-store.zip . -x '*.map' -x '*.DS_Store' && cd .."
   },
   "dependencies": {
     "@babel/plugin-transform-react-jsx": "^7.27.1",

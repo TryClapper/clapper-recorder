@@ -48,7 +48,7 @@
     "description": "Extension name"
   },
   "extDesc": {
-    "message": "Найкращий безкоштовний відеореєстратор екрану без обмежень. Захоплення, анотація, збільшення, розмиття, редагування відео та багато іншого - без необхідності входу та з увагою до конфіденційності.",
+    "message": "Record your screen, camera and voice. Each recording saves to Clapper with a share link, ready to polish into a product video.",
     "description": "Extension description"
   },
   "recordTab": {
