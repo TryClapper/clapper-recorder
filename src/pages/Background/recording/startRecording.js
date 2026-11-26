@@ -350,6 +350,13 @@ const _startRecordingInner = async (caller, countdownId) => {
   } else if (activeTab != null) {
     chrome.storage.local.set({ recordingUiTabId: activeTab });
   }
+  // Clapper: the recording is named after the page it was made on
+  try {
+    const shown = await chrome.tabs.get(recordingUiTabId ?? activeTab);
+    chrome.storage.local.set({ clapperRecordingTitle: shown?.title || "" });
+  } catch {
+    chrome.storage.local.set({ clapperRecordingTitle: "" });
+  }
 
   if (recordingType === "region" || recordingType === "tab") {
     chrome.tabs.query({ active: true, currentWindow: true }, (tabs) => {

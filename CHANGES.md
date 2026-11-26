@@ -32,3 +32,11 @@ Forked from Screenity at commit `e9abefc` (version 4.8.2), 2026-11-26.
 - The panel follows Clapper's app: Inter, Clapper's greys, smaller corners, a lighter shadow; Start
   recording is solid orange with a record dot and a keycap shortcut (no glow); camera/mic rows are
   outlined; "Off" is a quiet grey chip; the account row sits at the foot of the panel.
+
+## Recordings save to Clapper
+
+- After Stop, once the editor page has the finished recording, it is saved to the signed-in workspace in
+  8 MB pieces (each retried a few times), with a progress screen; then the tab opens the recording's page
+  in Clapper (play, share link, Make it polished, Delete). If saving fails: Try again, or keep it here.
+- The recording is named after the page it was made on (`clapperRecordingTitle`, set at start).
+- Only the extension's own pages get a Clapper token (`clapper-token`), never a content script.

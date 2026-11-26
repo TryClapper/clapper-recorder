@@ -16,6 +16,7 @@ import { ContentStateContext } from "./context/ContentState";
 import { diagForward } from "../utils/diagForward";
 import { triggerSupportDownload } from "../utils/triggerSupportDownload";
 import GradientBackground from "../Components/GradientBackground";
+import ClapperUpload from "./clapper/ClapperUpload";
 
 const EditorApp = () => {
   const [contentState, setContentState] = useContext(ContentStateContext);
@@ -193,6 +194,7 @@ const EditorApp = () => {
     <div ref={parentRef}>
       <Modal />
       <Toast />
+      <ClapperUpload />
       <video></video>
       {contentState.ffmpeg &&
         contentState.ready &&
