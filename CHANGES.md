@@ -23,3 +23,12 @@ Forked from Screenity at commit `e9abefc` (version 4.8.2), 2026-11-26.
   trusts. The Chrome Web Store build drops `key`; its store ID goes in Clapper's `LF_RECORDER_EXTENSION_IDS`.
 - `CLAPPER_APP_BASE` (build time): `http://localhost:5173` for local builds, `https://app.tryclapper.co`
   otherwise.
+
+## Sign-in first, Clapper look
+
+- Recording needs a Clapper sign-in: signed out, the panel is only "Sign in to start recording", and every
+  start (panel, toolbar, shortcut, teleprompter) is turned back to it (`ContentState.startStreaming`).
+  Recordings will be saved to Clapper automatically (next step).
+- The panel follows Clapper's app: Inter, Clapper's greys, smaller corners, a lighter shadow; Start
+  recording is solid orange with a record dot and a keycap shortcut (no glow); camera/mic rows are
+  outlined; "Off" is a quiet grey chip; the account row sits at the foot of the panel.

@@ -40,6 +40,7 @@ import { triggerSupportDownload } from "../../utils/triggerSupportDownload";
 import { sendRecordingSignals } from "../../utils/recordingSignals";
 import { isLowOnSpace, lowSpaceRestore } from "../utils/lowSpaceModal";
 import { apiIssueCopy } from "../utils/apiIssueCopy";
+import { isSignedInToClapper } from "../utils/clapperSession";
 
 // Region's share prompt previews the focused window; with a floating window
 // focused it offers that instead of this tab.
@@ -1143,6 +1144,17 @@ const ContentState = (props) => {
   // A throw after pendingRecording is set leaves it true, and the double-click
   // guard then swallows every later click.
   const startStreaming = useCallback(async (opts) => {
+    // Clapper: recordings are saved to Clapper, so recording needs a sign-in; show the panel's sign-in
+    if (!isSignedInToClapper()) {
+      setContentState((prev) => ({
+        ...prev,
+        showExtension: true,
+        showPopup: true,
+        pendingRecording: false,
+        preparingRecording: false,
+      }));
+      return;
+    }
     const attempt = { armed: false };
     try {
       await startStreamingImpl(attempt, opts);

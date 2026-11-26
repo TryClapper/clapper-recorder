@@ -22,6 +22,25 @@
   font-weight: normal;
   font-style: normal;
 }
+/* Clapper: Inter, as in the Clapper app (OFL) */
+@font-face {
+  font-family: "Clapper-Regular";
+  src: url("chrome-extension://__MSG_@@extension_id__/assets/fonts/inter-latin-400-normal.woff2") format("woff2");
+  font-weight: normal;
+  font-style: normal;
+}
+@font-face {
+  font-family: "Clapper-Medium";
+  src: url("chrome-extension://__MSG_@@extension_id__/assets/fonts/inter-latin-500-normal.woff2") format("woff2");
+  font-weight: normal;
+  font-style: normal;
+}
+@font-face {
+  font-family: "Clapper-Bold";
+  src: url("chrome-extension://__MSG_@@extension_id__/assets/fonts/inter-latin-600-normal.woff2") format("woff2");
+  font-weight: normal;
+  font-style: normal;
+}
 /* Colors */
 /* Font */
 /* Spacing */
@@ -72,8 +91,8 @@ iframe.screenity-iframe {
   top: -10px;
   right: -10px;
   box-sizing: border-box;
-  border-radius: 30px;
-  border: 1px solid #e8e8e8;
+  border-radius: 12px;
+  border: 1px solid #e4e6ea;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -92,7 +111,7 @@ iframe.screenity-iframe {
   pointer-events: auto;
 }
 .toolbar-controls .popup-control svg {
-  color: #9797a4;
+  color: #868c96;
   margin-bottom: -2px;
 }
 
@@ -236,7 +255,7 @@ iframe.screenity-iframe {
   position: absolute;
   bottom: 20px;
   left: 20px;
-  border-radius: 30px;
+  border-radius: 12px;
 }
 .ToolbarRoot::after {
   content: "";
@@ -248,7 +267,7 @@ iframe.screenity-iframe {
   position: absolute;
   left: 0px;
   top: 0px;
-  border-radius: 30px;
+  border-radius: 12px;
   filter: drop-shadow(0px 4px 50px rgba(0, 0, 0, 0.3));
   transition: filter 0.2s ease-in-out;
 }
@@ -262,8 +281,8 @@ iframe.screenity-iframe {
   justify-content: center;
   align-items: center;
   background: #f6f7fb;
-  border-radius: 30px;
-  font-family: "Satoshi-Medium", sans-serif;
+  border-radius: 12px;
+  font-family: "Clapper-Medium", system-ui, sans-serif;
   height: calc(100% - 12px);
   padding-left: 2px;
   padding-right: 2px;
@@ -272,7 +291,7 @@ iframe.screenity-iframe {
 .ToolbarRecordingTime {
   margin-right: 4px;
   width: 42px;
-  color: #29292f;
+  color: #1d1f23;
   font-size: 13px;
   line-height: 1;
   user-select: none;
@@ -336,7 +355,7 @@ iframe.screenity-iframe {
 .ToolbarModeItemSingle svg,
 .ToolbarLink svg,
 .ToolbarButton svg {
-  color: #9797a4;
+  color: #868c96;
 }
 .ToolbarToggleItem:disabled,
 .ToolbarModeItem:disabled,
@@ -370,7 +389,7 @@ iframe.screenity-iframe {
 .ToolbarLink:focus-visible,
 .ToolbarButton:focus-visible {
   position: relative;
-  box-shadow: 0px 0px 0px 2px rgba(242, 107, 29, 0.5);
+  box-shadow: 0px 0px 0px 3px rgba(242, 107, 29, 0.35);
 }
 
 .ToolbarModeItemSingle {
@@ -467,7 +486,7 @@ iframe.screenity-iframe {
 .ToolbarSeparator {
   width: 1px;
   height: 19px;
-  background-color: #e8e8e8;
+  background-color: #e4e6ea;
   margin: 0 8px;
 }
 
@@ -519,7 +538,7 @@ body.driver-active .OnboardingArrow {
 
 .OnboardingText {
   font-size: 32px;
-  color: #9797a4;
+  color: #868c96;
   font-family: "Gloria-Hallelujah", sans-serif !important;
 }
 
@@ -530,30 +549,30 @@ body.driver-active .OnboardingArrow {
 .driver-popover.ScreenityOnboardingPopover,
 .ScreenityOnboardingPopover,
 .onboarding-popover {
-  border-radius: 30px !important;
+  border-radius: 12px !important;
   background: #fff !important;
-  color: #29292f !important;
-  font-family: "Satoshi-Regular", sans-serif !important;
+  color: #1d1f23 !important;
+  font-family: "Clapper-Regular", system-ui, sans-serif !important;
   box-shadow: 0 4px 20px rgba(38, 38, 52, 0.08) !important;
   padding: 20px !important;
   max-width: 340px !important;
-  font-size: 14px !important;
+  font-size: 13.5px !important;
   z-index: 99999999999 !important;
 }
 .driver-popover.ScreenityOnboardingPopover .driver-popover-title,
 .ScreenityOnboardingPopover .driver-popover-title,
 .onboarding-popover .driver-popover-title {
   font-size: 1rem !important;
-  font-family: "Satoshi-Bold", sans-serif !important;
+  font-family: "Clapper-Bold", system-ui, sans-serif !important;
   margin-bottom: 12px !important;
-  color: #29292f !important;
+  color: #1d1f23 !important;
 }
 .driver-popover.ScreenityOnboardingPopover .driver-popover-description,
 .ScreenityOnboardingPopover .driver-popover-description,
 .onboarding-popover .driver-popover-description {
-  font-size: 14px !important;
-  font-family: "Satoshi-Medium", sans-serif !important;
-  color: #6e7684 !important;
+  font-size: 13.5px !important;
+  font-family: "Clapper-Medium", system-ui, sans-serif !important;
+  color: #5b616b !important;
   line-height: 1.5 !important;
   margin-bottom: 18px !important;
 }
@@ -561,7 +580,7 @@ body.driver-active .OnboardingArrow {
 .ScreenityOnboardingPopover .driver-popover-description a,
 .onboarding-popover .driver-popover-description a {
   color: #f26b1d !important;
-  font-family: "Satoshi-Bold", sans-serif !important;
+  font-family: "Clapper-Bold", system-ui, sans-serif !important;
   text-decoration: none !important;
   cursor: pointer !important;
 }
@@ -571,7 +590,7 @@ body.driver-active .OnboardingArrow {
   display: none !important;
   top: 14px;
   right: 12px;
-  color: #6e7684 !important;
+  color: #5b616b !important;
   font-size: 1.5rem !important;
 }
 .driver-popover.ScreenityOnboardingPopover .driver-popover-arrow,
@@ -635,8 +654,8 @@ body.driver-active .OnboardingArrow {
 .ScreenityOnboardingPopover .driver-popover-progress-text,
 .onboarding-popover .driver-popover-progress-text {
   font-size: 0.8rem !important;
-  font-family: "Satoshi-Medium", sans-serif !important;
-  color: #6e7684 !important;
+  font-family: "Clapper-Medium", system-ui, sans-serif !important;
+  color: #5b616b !important;
   opacity: 0.7 !important;
   margin-top: 2px !important;
 }
@@ -667,7 +686,7 @@ body.driver-active .OnboardingArrow {
   border: none !important;
   padding: 10px 14px !important;
   border-radius: 30px !important;
-  font-family: "Satoshi-Medium", sans-serif !important;
+  font-family: "Clapper-Medium", system-ui, sans-serif !important;
   font-weight: 500 !important;
   cursor: pointer !important;
   font-size: 0.875rem !important;
@@ -682,19 +701,19 @@ body.driver-active .OnboardingArrow {
 .ScreenityOnboardingPopover .driver-popover-footer .driver-popover-navigation-btns .driver-popover-prev-btn,
 .onboarding-popover .driver-popover-footer .driver-popover-navigation-btns .driver-popover-prev-btn {
   background-color: transparent !important;
-  color: #29292f !important;
-  border: 1px solid #e8e8e8 !important;
+  color: #1d1f23 !important;
+  border: 1px solid #e4e6ea !important;
 }
 .driver-popover.ScreenityOnboardingPopover .driver-popover-footer .driver-popover-navigation-btns .driver-popover-prev-btn:hover,
 .ScreenityOnboardingPopover .driver-popover-footer .driver-popover-navigation-btns .driver-popover-prev-btn:hover,
 .onboarding-popover .driver-popover-footer .driver-popover-navigation-btns .driver-popover-prev-btn:hover {
-  background: #f6f7fb !important;
+  background: #f4f5f7 !important;
 }
 .driver-popover.ScreenityOnboardingPopover .driver-popover-footer .driver-popover-navigation-btns .driver-popover-close-btn,
 .ScreenityOnboardingPopover .driver-popover-footer .driver-popover-navigation-btns .driver-popover-close-btn,
 .onboarding-popover .driver-popover-footer .driver-popover-navigation-btns .driver-popover-close-btn {
   background-color: transparent !important;
-  color: #6e7684 !important;
+  color: #5b616b !important;
 }
 
 .DrawingToolbar.show-toolbar {
@@ -822,14 +841,14 @@ body.driver-active .OnboardingArrow {
 }
 
 .TooltipContent {
-  border-radius: 30px;
-  background-color: #29292f;
+  border-radius: 12px;
+  background-color: #1d1f23;
   padding: 8px 13px;
   font-size: 12px;
   margin-bottom: 10px;
   bottom: 100px;
   line-height: 1;
-  font-family: "Satoshi-Medium", sans-serif;
+  font-family: "Clapper-Medium", system-ui, sans-serif;
   z-index: 99999999 !important;
   color: #fff;
   box-shadow: hsla(206, 22%, 7%, 0.35) 0px 10px 38px -10px, hsla(206, 22%, 7%, 0.2) 0px 10px 20px -15px;
@@ -985,7 +1004,7 @@ body.driver-active .OnboardingArrow {
   transform-style: preserve-3d;
 }
 .eyedropper svg {
-  color: #9797a4;
+  color: #868c96;
 }
 .eyedropper:focus-visible {
   outline: none;
@@ -1069,7 +1088,7 @@ body.driver-active .OnboardingArrow {
 }
 .radial-menu-item-child:focus-visible {
   outline: none;
-  box-shadow: 0px 0px 0px 2px rgba(242, 107, 29, 0.5);
+  box-shadow: 0px 0px 0px 3px rgba(242, 107, 29, 0.35);
 }
 
 .radial-menu[data-state=open] .radial-menu-item-child {
@@ -1326,7 +1345,7 @@ body.driver-active .OnboardingArrow {
   padding-right: 8px;
   position: absolute;
   margin-top: -35px;
-  font-family: "Satoshi-Medium", sans-serif;
+  font-family: "Clapper-Medium", system-ui, sans-serif;
   left: 50%;
   transform: translate(-50%, 0);
   opacity: 0;
@@ -1447,9 +1466,9 @@ body.driver-active .OnboardingArrow {
 }
 
 .ToastRoot {
-  background-color: #29292f;
+  background-color: #1d1f23;
   color: #fff;
-  border-radius: 30px;
+  border-radius: 12px;
   box-shadow: hsla(206, 22%, 7%, 0.35) 0px 10px 38px -10px, hsla(206, 22%, 7%, 0.2) 0px 10px 20px -15px;
   padding: 10px 14px;
   display: flex;
@@ -1512,17 +1531,17 @@ body.driver-active .OnboardingArrow {
 }
 .ToastTitle {
   color: #fff;
-  font-family: "Satoshi-Medium", sans-serif;
+  font-family: "Clapper-Medium", system-ui, sans-serif;
 }
 
 .ToastDescription {
   color: var(--slate-11);
-  font-family: "Satoshi-Medium", sans-serif;
+  font-family: "Clapper-Medium", system-ui, sans-serif;
 }
 
 .ToastAction {
   color: #fff;
-  font-family: "Satoshi-Medium", sans-serif;
+  font-family: "Clapper-Medium", system-ui, sans-serif;
   text-align: right;
   background-color: #51515F;
   padding: 0px 12px !important;
@@ -1551,7 +1570,7 @@ body.driver-active .OnboardingArrow {
   width: 100%;
   height: 100px;
   z-index: 1;
-  border-radius: 30px 30px 0px 0px;
+  border-radius: 20px 20px 0px 0px;
   opacity: 0;
 }
 
@@ -1561,14 +1580,15 @@ body.driver-active .OnboardingArrow {
   top: -10px;
   right: -10px;
   box-sizing: border-box;
-  border-radius: 30px;
-  border: 1px solid #e8e8e8;
+  border-radius: 12px;
+  border: 1px solid #e4e6ea;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
   z-index: 999999999;
-  background: rgb(240, 238, 238);
+  background: #fff;
+  box-shadow: 0px 2px 8px rgba(17, 18, 21, 0.08);
   padding-left: 8px;
   padding-right: 8px;
   padding-top: 6px;
@@ -1576,7 +1596,7 @@ body.driver-active .OnboardingArrow {
   transition: opacity 0.2s cubic-bezier(0.4, 0, 0.2, 1);
 }
 .popup-controls .popup-control svg {
-  color: #9797a4;
+  color: #868c96;
   margin-bottom: -2px;
 }
 .popup-controls .popup-grab {
@@ -1601,8 +1621,8 @@ body.driver-active .OnboardingArrow {
   top: 0px;
   left: 0px;
   z-index: 999999999;
-  font-family: "Satoshi-Medium", sans-serif;
-  font-size: 14px;
+  font-family: "Clapper-Medium", system-ui, sans-serif;
+  font-size: 13.5px;
 }
 
 .ToolbarDragging .popup-container {
@@ -1617,7 +1637,7 @@ body.driver-active .OnboardingArrow {
   top: 32px;
   right: 28px;
   z-index: 99999999999;
-  filter: drop-shadow(0px 4px 100px rgba(0, 0, 0, 0.35));
+  filter: drop-shadow(0px 16px 40px rgba(17, 18, 21, 0.18)) drop-shadow(0px 1px 3px rgba(17, 18, 21, 0.1));
   pointer-events: all;
   transition: transform 0.25s cubic-bezier(0.61, 0.11, 0.08, 0.96), filter 0.2s cubic-bezier(0.61, 0.11, 0.08, 0.96);
 }
@@ -1633,7 +1653,7 @@ body.driver-active .OnboardingArrow {
   -webkit-mask-image: radial-gradient(circle at center top, transparent 31px, #000 31px);
   mask-image: radial-gradient(circle at center top, transparent 31px, #000 31px);
   background-position: center bottom 50px;
-  border-radius: 30px;
+  border-radius: 20px;
   position: absolute;
   top: 0px;
   left: 0px;
@@ -1686,7 +1706,7 @@ body.driver-active .OnboardingArrow {
   position: relative;
   width: 100%;
   height: 100%;
-  border-radius: 30px;
+  border-radius: 20px;
   overflow: hidden;
 }
 
@@ -1699,9 +1719,9 @@ body.driver-active .OnboardingArrow {
 .popup-content-divider {
   width: 100%;
   height: 1px;
-  background: #e8e8e8;
-  margin-top: 12px;
-  margin-bottom: 12px;
+  background: #e4e6ea;
+  margin-top: 8px;
+  margin-bottom: 8px;
 }
 
 .popup-warning {
@@ -1719,7 +1739,7 @@ body.driver-active .OnboardingArrow {
 }
 .popup-warning .popup-warning-right {
   color: #f26b1d;
-  font-family: "Satoshi-Medium", sans-serif;
+  font-family: "Clapper-Medium", system-ui, sans-serif;
   width: 90px;
 }
 
@@ -1745,18 +1765,18 @@ body.driver-active .OnboardingArrow {
   flex: 1;
 }
 .popup-warning-middle .popup-warning-title {
-  font-family: "Satoshi-Bold", sans-serif;
-  color: #29292f;
+  font-family: "Clapper-Bold", system-ui, sans-serif;
+  color: #1d1f23;
 }
 .popup-warning-middle .popup-warning-description {
-  font-family: "Satoshi-Medium", sans-serif;
-  color: #6e7684;
+  font-family: "Clapper-Medium", system-ui, sans-serif;
+  color: #5b616b;
   margin-top: 4px;
 }
 
 .permission-button {
   background: rgba(242, 107, 29, 0.1);
-  border-radius: 30px;
+  border-radius: 12px;
   color: #f26b1d;
   display: flex;
   align-items: center;
@@ -1791,8 +1811,8 @@ body.driver-active .OnboardingArrow {
   border-radius: 30px;
   padding: 4px 12px;
   text-align: center;
-  font-family: "Satoshi-Medium", sans-serif;
-  color: #6e7684;
+  font-family: "Clapper-Medium", system-ui, sans-serif;
+  color: #5b616b;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1809,7 +1829,7 @@ body.driver-active .OnboardingArrow {
 
 .CollapsibleTrigger {
   margin-top: 12px;
-  font-weight: "Satoshi-Bold", sans-serif;
+  font-weight: "Clapper-Bold", system-ui, sans-serif;
   padding-top: 4px;
   padding-bottom: 4px;
   padding-left: 12px;
@@ -1818,16 +1838,16 @@ body.driver-active .OnboardingArrow {
   margin-right: auto;
   text-align: center;
   display: block;
-  border-radius: 30px;
+  border-radius: 12px;
 }
 
 .CollapsibleTrigger:focus-visible {
-  box-shadow: 0px 0px 0px 2px rgba(242, 107, 29, 0.5);
+  box-shadow: 0px 0px 0px 3px rgba(242, 107, 29, 0.35);
 }
 
 .CollapsibleLabel {
-  color: #6e7684;
-  font-weight: "Satoshi-Bold", sans-serif;
+  color: #5b616b;
+  font-weight: "Clapper-Bold", system-ui, sans-serif;
   text-align: center;
   display: inline-block;
 }
@@ -1912,7 +1932,7 @@ body.driver-active .OnboardingArrow {
   right: 0;
   bottom: 100%;
   height: 36px;
-  background: linear-gradient(to bottom, rgba(246, 247, 251, 0), #f6f7fb);
+  background: linear-gradient(to bottom, rgba(246, 247, 251, 0), #f4f5f7);
   pointer-events: none;
 }
 
@@ -1930,7 +1950,7 @@ body.driver-active .OnboardingArrow {
   top: 0px;
   bottom: 0px;
   margin: auto;
-  border-radius: 30px;
+  border-radius: 12px;
   background: white;
   box-shadow: 0px 4px 100px 0px rgba(0, 0, 0, 0.15);
   z-index: 9999999;
@@ -1947,14 +1967,14 @@ body.driver-active .OnboardingArrow {
 
 .ModalSoonTitle {
   font-weight: 700;
-  color: #29292f;
+  color: #1d1f23;
   margin-bottom: 8px;
   text-align: center;
 }
 
 .ModalSoonDescription {
   text-align: center;
-  color: #6e7684;
+  color: #5b616b;
   text-align: center;
   margin-bottom: 8px;
 }
@@ -1996,8 +2016,8 @@ body.driver-active .OnboardingArrow {
 
 .empty-state-title {
   max-width: 100%;
-  font-family: "Satoshi-Medium", sans-serif;
-  color: #29292f;
+  font-family: "Clapper-Medium", system-ui, sans-serif;
+  color: #1d1f23;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -2005,7 +2025,7 @@ body.driver-active .OnboardingArrow {
 
 .empty-state-description {
   margin-top: 4px;
-  color: #6e7684;
+  color: #5b616b;
   font-size: 12px;
 }
 
@@ -2069,18 +2089,18 @@ body.driver-active .OnboardingArrow {
 }
 
 .announcement-title {
-  font-family: "Satoshi-Bold", sans-serif;
+  font-family: "Clapper-Bold", system-ui, sans-serif;
   font-size: 16px;
-  color: #29292f;
+  color: #1d1f23;
   letter-spacing: -0.8px;
   margin-bottom: 12px;
   text-align: center;
 }
 
 .announcement-description {
-  font-family: "Satoshi-Medium", sans-serif;
+  font-family: "Clapper-Medium", system-ui, sans-serif;
   font-size: 14px;
-  color: #6e7684;
+  color: #5b616b;
   text-align: center;
   margin-bottom: 24px;
   line-height: 1.6;
@@ -2099,16 +2119,16 @@ body.driver-active .OnboardingArrow {
   gap: 8px;
   width: 100%;
   height: 44px;
-  border-radius: 30px;
+  border-radius: 12px;
   background: radial-gradient(117.41% 117.78% at 35.44% 0%, #ffb52e 23.13%, #f78a26 46.35%, #f26b1d 74.48%, #e0431f 100%);
   color: #fff;
-  font-family: "Satoshi-Medium", sans-serif;
+  font-family: "Clapper-Medium", system-ui, sans-serif;
   font-size: 14px;
   cursor: pointer;
   transition: all 0.2s ease-in-out;
   animation: background-size 6s ease-in-out infinite;
   animation-play-state: paused;
-  filter: drop-shadow(0px 4px 20px rgba(242, 107, 29, 0.5));
+  filter: none;
 }
 .announcement-cta:hover {
   animation-play-state: running !important;
@@ -2130,18 +2150,18 @@ body.driver-active .OnboardingArrow {
   }
 }
 .welcome-title {
-  font-family: "Satoshi-Bold", sans-serif;
+  font-family: "Clapper-Bold", system-ui, sans-serif;
   font-size: 18px;
-  color: #29292f;
+  color: #1d1f23;
   letter-spacing: -0.8px;
   margin-bottom: 12px;
   text-align: center;
 }
 
 .welcome-description {
-  font-family: "Satoshi-Medium", sans-serif;
+  font-family: "Clapper-Medium", system-ui, sans-serif;
   font-size: 16px;
-  color: #6e7684;
+  color: #5b616b;
   text-align: center;
   margin-bottom: 20px;
   line-height: 1.6;
@@ -2160,11 +2180,11 @@ body.driver-active .OnboardingArrow {
   gap: 8px;
   width: 100%;
   height: 44px;
-  border-radius: 30px;
+  border-radius: 12px;
   background: white;
-  border: 1px solid #e8e8e8;
-  color: #29292f;
-  font-family: "Satoshi-Medium", sans-serif;
+  border: 1px solid #e4e6ea;
+  color: #1d1f23;
+  font-family: "Clapper-Medium", system-ui, sans-serif;
   font-size: 14px;
   cursor: pointer;
   transition: all 0.2s ease-in-out;
@@ -2172,9 +2192,9 @@ body.driver-active .OnboardingArrow {
 }
 
 .welcome-content {
-  background: #f6f7fb;
-  border-bottom-left-radius: 30px;
-  border-bottom-right-radius: 30px;
+  background: #f4f5f7;
+  border-bottom-left-radius: 12px;
+  border-bottom-right-radius: 12px;
   max-height: calc(95vh - 300px);
   overflow-y: overlay;
   padding-top: 20px;
@@ -2188,9 +2208,9 @@ body.driver-active .OnboardingArrow {
 }
 
 .welcome-content-title {
-  font-family: "Satoshi-Bold", sans-serif;
+  font-family: "Clapper-Bold", system-ui, sans-serif;
   font-size: 14px;
-  color: #29292f;
+  color: #1d1f23;
   margin-bottom: 8px;
   margin-top: 8px;
   text-align: center;
@@ -2222,8 +2242,8 @@ body.driver-active .OnboardingArrow {
 
 .welcome-feature-icon-text {
   font-size: 14px;
-  color: #6e7684;
-  font-family: "Satoshi-Medium", sans-serif;
+  color: #5b616b;
+  font-family: "Clapper-Medium", system-ui, sans-serif;
 }
 
 .welcome-video {
@@ -2236,9 +2256,9 @@ body.driver-active .OnboardingArrow {
 }
 
 .welcome-support {
-  font-family: "Satoshi-Medium", sans-serif;
+  font-family: "Clapper-Medium", system-ui, sans-serif;
   font-size: 12px;
-  color: #6e7684 !important;
+  color: #5b616b !important;
   text-align: center;
   margin-top: 20px;
   display: flex;
@@ -2261,8 +2281,8 @@ body.driver-active .OnboardingArrow {
   padding-bottom: 12px;
   border-radius: 15px;
   z-index: 99999;
-  font-family: "Satoshi-Medium", sans-serif;
-  color: #29292f;
+  font-family: "Clapper-Medium", system-ui, sans-serif;
+  color: #1d1f23;
   box-shadow: 0px 10px 38px -10px rgba(22, 23, 24, 0.35), 0px 10px 20px -15px rgba(22, 23, 24, 0.2);
   animation-duration: 400ms;
   animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
@@ -2326,7 +2346,7 @@ body.driver-active .OnboardingArrow {
 .DropdownMenuCheckboxItem:hover,
 .DropdownMenuRadioItem:hover,
 .DropdownMenuSubTrigger:hover {
-  background-color: #f6f7fb !important;
+  background-color: #f4f5f7 !important;
   cursor: pointer;
 }
 
@@ -2339,9 +2359,9 @@ body.driver-active .OnboardingArrow {
 .DropdownMenuCheckboxItem[data-disabled],
 .DropdownMenuRadioItem[data-disabled],
 .DropdownMenuSubTrigger[data-disabled] {
-  color: #6e7684 !important;
+  color: #5b616b !important;
   cursor: not-allowed;
-  background-color: #f6f7fb !important;
+  background-color: #f4f5f7 !important;
 }
 
 .DropdownMenuItem[data-highlighted],
@@ -2458,25 +2478,27 @@ button {
   display: inline-flex;
   align-items: center;
   justify-content: space-between;
-  border-radius: 30px;
+  border-radius: 12px;
   line-height: 1;
   height: 44px;
   gap: 5px;
   background-color: #fff;
-  color: #29292f;
+  color: #1d1f23;
   width: 100%;
   box-sizing: border-box;
+  box-shadow: inset 0px 0px 0px 1px #e4e6ea;
+  transition: box-shadow 0.15s ease;
   margin-top: 4px;
   margin-bottom: 4px;
 }
 
 .SelectTrigger:hover {
-  box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.1);
+  box-shadow: inset 0px 0px 0px 1px #d3d6dc;
   cursor: pointer;
 }
 
 .SelectTrigger:focus {
-  box-shadow: 0px 0px 0px 2px rgba(242, 107, 29, 0.5) !important;
+  box-shadow: 0px 0px 0px 3px rgba(242, 107, 29, 0.35) !important;
 }
 
 .SelectTrigger[data-placeholder] {
@@ -2484,7 +2506,7 @@ button {
 }
 
 .SelectTrigger[data-state=open] {
-  box-shadow: 0px 0px 0px 2px rgba(242, 107, 29, 0.5);
+  box-shadow: 0px 0px 0px 3px rgba(242, 107, 29, 0.35);
 }
 
 .SelectValue {
@@ -2528,48 +2550,50 @@ button {
   z-index: 99999999999;
   width: var(--radix-select-trigger-width);
   max-height: var(--radix-select-content-available-height);
-  font-family: "Satoshi-Medium", sans-serif;
+  font-family: "Clapper-Medium", system-ui, sans-serif;
   background-color: white;
-  border-radius: 15px;
+  border-radius: 12px;
   margin-top: 4px;
-  box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.1);
+  padding: 4px;
+  box-shadow: 0px 12px 32px rgba(17, 18, 21, 0.14), 0px 0px 0px 1px #e4e6ea;
 }
 
 .SelectItem {
-  font-size: 14px;
+  font-size: 13.5px;
   line-height: 1;
   color: var(--violet11);
   display: flex;
   align-items: center;
-  height: 44px;
-  padding-left: 16px;
-  padding-right: 16px;
-  color: #29292f;
+  height: 38px;
+  padding-left: 12px;
+  padding-right: 12px;
+  color: #1d1f23;
   position: relative;
   user-select: none;
+  border-radius: 8px;
 }
 
 .SelectItem[data-disabled] {
-  color: #6e7684;
+  color: #5b616b;
   pointer-events: none;
 }
 
 .SelectItem[data-highlighted] {
-  background: #f6f7fb;
+  background: #f4f5f7;
   outline: none !important;
 }
 
 .SelectItem:hover {
-  background: #f6f7fb;
+  background: #f4f5f7;
   cursor: pointer;
 }
 
 .SelectSeparator {
   height: 1px;
-  background-color: #e8e8e8;
+  background-color: #e4e6ea;
   width: calc(100% - 24px);
   margin: auto;
-  border-radius: 30px;
+  border-radius: 12px;
   margin-top: 4px;
   margin-bottom: 4px;
 }
@@ -2577,8 +2601,8 @@ button {
 .SelectItemIndicator {
   position: absolute;
   right: 12px;
-  width: 24px;
-  height: 24px;
+  width: 20px;
+  height: 20px;
   background: #f26b1d;
   border-radius: 50%;
   display: inline-flex;
@@ -2597,25 +2621,22 @@ button {
 }
 
 .SelectOff {
-  background: #faf0f4;
-  color: #d2234d;
-  padding-left: 12px;
-  padding-right: 12px;
-  padding-top: 8px;
-  padding-bottom: 8px;
+  background: #eef0f2;
+  color: #868c96;
+  padding: 4px 8px;
   margin-right: 4px;
-  border-radius: 30px;
-  font-size: 12px;
-  font-weight: 700;
+  border-radius: 6px;
+  font-family: "Clapper-Medium", system-ui, sans-serif;
+  font-size: 11.5px;
 }
 
 .SelectIconButton {
-  border-radius: 30px;
+  border-radius: 8px;
   position: relative;
   padding: 8px;
 }
 .SelectIconButton:hover {
-  background-color: #f6f7fb;
+  background-color: #f4f5f7;
 }
 
 /* Radix tabs navigation */
@@ -2655,24 +2676,24 @@ input {
 .TabsTrigger {
   padding-left: 14px;
   padding-right: 14px;
-  color: #6e7684;
+  color: #5b616b;
   user-select: none;
   cursor: pointer;
 }
 
 .TabsTrigger[data-state=active] {
-  color: #29292f;
+  color: #1d1f23;
 }
 
 .TabsTrigger:focus-visible {
   position: relative;
-  box-shadow: 0px 0px 0px 2px rgba(242, 107, 29, 0.5) !important;
+  box-shadow: 0px 0px 0px 3px rgba(242, 107, 29, 0.35) !important;
 }
 
 .TabsTriggerSpacer {
   height: 50px;
   width: 1px;
-  background: #e8e8e8;
+  background: #e4e6ea;
   flex-shrink: 0;
   margin-left: 8px;
   margin-right: 8px;
@@ -2714,14 +2735,14 @@ input {
 /* Pill animation */
 .pill-anim {
   position: absolute;
-  height: 32px;
+  height: 30px;
   top: 0px;
   bottom: 0px;
   margin-top: auto;
   margin-bottom: auto;
-  border-radius: 30px;
+  border-radius: 7px;
   background: #fff;
-  box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.1);
+  box-shadow: 0px 1px 2px rgba(17, 18, 21, 0.08), 0px 0px 0px 1px #e4e6ea;
   transition: all 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
 }
 
@@ -2746,17 +2767,18 @@ input {
 }
 
 .TabsList.tl {
-  border-radius: 30px;
-  background: #f6f7fb;
-  padding: 6px;
-  font-family: "Satoshi-Bold", sans-serif;
+  border-radius: 10px;
+  background: #f4f5f7;
+  padding: 4px;
+  font-family: "Clapper-Bold", system-ui, sans-serif;
   position: relative;
 }
 
 .TabsTrigger.tl {
-  border-radius: 30px;
+  border-radius: 7px;
   background: transparent;
-  height: 32px;
+  height: 30px;
+  font-size: 13px;
   display: flex;
   align-items: center;
   padding-left: 16px;
@@ -2776,7 +2798,7 @@ input {
   background: #edeef3;
   z-index: -2;
   left: 0px;
-  border-radius: 30px;
+  border-radius: 12px;
 }
 
 .TabsTriggerIcon {
@@ -2803,7 +2825,7 @@ input {
 }
 .recording-ui .TabsList {
   width: 100%;
-  border-bottom: 1px solid #e8e8e8;
+  border-bottom: 1px solid #e4e6ea;
   margin: auto;
   justify-content: center;
 }
@@ -2817,18 +2839,18 @@ input {
   padding-right: 16px;
 }
 .recording-ui .TabsTrigger:hover {
-  background: #f6f7fb;
-  border-top-right-radius: 15px;
-  border-top-left-radius: 15px;
+  background: #f4f5f7;
+  border-top-right-radius: 8px;
+  border-top-left-radius: 8px;
 }
 .recording-ui .TabsTrigger:focus-visible {
-  border-radius: 10px 10px 0px 0px !important;
+  border-radius: 8px 8px 0px 0px !important;
 }
 .recording-ui .TabsTrigger[data-state=active]::after {
   content: "";
   display: block;
   position: absolute;
-  width: 80%;
+  width: 60%;
   left: 0px;
   right: 0px;
   bottom: 0px;
@@ -2838,7 +2860,7 @@ input {
   background: #f26b1d;
 }
 .recording-ui .TabsTrigger[data-state=active] > .TabsTriggerLabel {
-  color: #29292f !important;
+  color: #1d1f23 !important;
 }
 .recording-ui .TabsTriggerLabel {
   text-align: center;
@@ -2855,10 +2877,10 @@ input {
   border-radius: 30px;
 }
 .recording-ui .TabsContent {
-  background: #f6f7fb;
-  padding: 16px;
-  border-bottom-left-radius: 30px;
-  border-bottom-right-radius: 30px;
+  background: #f4f5f7;
+  padding: 12px 16px 16px;
+  border-bottom-left-radius: 20px;
+  border-bottom-right-radius: 20px;
   max-height: calc(95vh - 200px);
   overflow-y: overlay;
 }
@@ -2878,7 +2900,7 @@ input {
 }
 .video-ui .TabsList {
   width: 100%;
-  border-bottom: 1px solid #e8e8e8;
+  border-bottom: 1px solid #e4e6ea;
   margin: auto;
   justify-content: space-between;
   padding-left: 12px;
@@ -2904,7 +2926,7 @@ input {
   padding-right: 20px;
 }
 .video-ui .TabsTrigger:hover {
-  background: #f6f7fb;
+  background: #f4f5f7;
   border-top-right-radius: 15px;
   border-top-left-radius: 15px;
 }
@@ -2925,15 +2947,15 @@ input {
   background: #f26b1d;
 }
 .video-ui .TabsTrigger[data-state=active] > .TabsTriggerLabel {
-  color: #29292f !important;
+  color: #1d1f23 !important;
 }
 .video-ui .TabsTriggerLabel {
   text-align: center;
 }
 .video-ui .TabsContent {
-  background: #f6f7fb;
-  border-bottom-left-radius: 30px;
-  border-bottom-right-radius: 30px;
+  background: #f4f5f7;
+  border-bottom-left-radius: 12px;
+  border-bottom-right-radius: 12px;
 }
 .video-ui span {
   display: block;
@@ -2956,27 +2978,27 @@ input {
   align-items: center;
   height: 100%;
   box-sizing: border-box;
-  border-radius: 30px;
+  border-radius: 12px;
   padding-left: 8px;
   padding-right: 4px;
 }
 .video-ui .TabsSort:hover {
   cursor: pointer;
-  background: #f6f7fb;
+  background: #f4f5f7;
 }
 .video-ui .TabsSortLabel {
   display: flex;
   flex-direction: row;
   justify-content: right;
   align-items: center;
-  color: #6e7684;
+  color: #5b616b;
   white-space: nowrap;
 }
 .video-ui .TabsSortLabel img {
   margin-left: 8px;
 }
 .video-ui .TabsSort:focus-visible {
-  box-shadow: 0px 0px 0px 2px rgba(242, 107, 29, 0.5);
+  box-shadow: 0px 0px 0px 3px rgba(242, 107, 29, 0.35);
   outline: none !important;
 }
 .video-ui .TabsIconButton {
@@ -2990,10 +3012,10 @@ input {
 }
 .video-ui .TabsIconButton:hover {
   cursor: pointer;
-  background: #f6f7fb;
+  background: #f4f5f7;
 }
 .video-ui .TabsIconButton:focus-visible {
-  box-shadow: 0px 0px 0px 2px rgba(242, 107, 29, 0.5);
+  box-shadow: 0px 0px 0px 3px rgba(242, 107, 29, 0.35);
   outline: none !important;
 }
 .video-ui .TabsSearchInline {
@@ -3006,8 +3028,8 @@ input {
   min-width: 0;
   padding-left: 12px;
   padding-right: 4px;
-  border-radius: 30px;
-  background: #f6f7fb;
+  border-radius: 12px;
+  background: #f4f5f7;
   box-sizing: border-box;
 }
 .video-ui .TabsSearchInline > img {
@@ -3032,11 +3054,11 @@ input {
   min-width: 0;
   border: none;
   background: transparent;
-  color: #29292f;
-  font-size: 14px;
+  color: #1d1f23;
+  font-size: 13.5px;
 }
 .video-ui .TabsSearchInput::placeholder {
-  color: #6e7684;
+  color: #5b616b;
 }
 .video-ui .TabsContent::after {
   display: none;
@@ -3129,7 +3151,7 @@ button {
 .SwitchRoot {
   width: 34px;
   height: 22px;
-  background-color: #e8e8e8;
+  background-color: #d3d6dc;
   border-radius: 9999px;
   position: relative;
   -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
@@ -3141,7 +3163,7 @@ button {
 }
 
 .SwitchRoot:focus {
-  box-shadow: 0px 0px 0px 2px rgba(242, 107, 29, 0.5);
+  box-shadow: 0px 0px 0px 3px rgba(242, 107, 29, 0.35);
 }
 
 .SwitchRoot[data-state=checked] {
@@ -3169,7 +3191,7 @@ button {
 }
 
 .Label {
-  color: #6e7684;
+  color: #5b616b;
   display: inline-block !important;
   /* Ellipsis */
   text-overflow: clip;
@@ -3193,7 +3215,7 @@ button {
   display: inline-block;
   vertical-align: middle;
   position: relative;
-  border-radius: 30px;
+  border-radius: 12px;
   box-sizing: border-box;
 }
 .labelDropdownWrap img {
@@ -3214,7 +3236,7 @@ button {
   left: 0px;
   width: 100%;
   height: 100%;
-  border-radius: 30px;
+  border-radius: 12px;
   border-left: 8px solid transparent;
   border-right: 8px solid transparent;
   border-top: 4px solid transparent;
@@ -3245,17 +3267,17 @@ button {
   border-radius: 15px;
   padding: 8px 0px;
   margin-top: 4px;
-  border: 1px solid #e8e8e8;
+  border: 1px solid #e4e6ea;
   display: none;
 }
 .labelDropdownContent .labelDropdownContentItem {
-  color: #29292f;
+  color: #1d1f23;
   padding: 12px 16px;
   text-decoration: none;
   display: block;
 }
 .labelDropdownContent .labelDropdownContentItem:hover {
-  background-color: #f6f7fb;
+  background-color: #f4f5f7;
   cursor: pointer;
 }
 
@@ -3284,7 +3306,7 @@ button {
   min-width: 64px;
   width: 64px;
   height: 36px;
-  background: #e8e8e8;
+  background: #e4e6ea;
   border-radius: 6px;
   overflow: hidden;
   margin-right: 12px;
@@ -3303,7 +3325,7 @@ button {
   padding-right: 4px;
 }
 .video-item-root .video-item-info-title {
-  color: #29292f;
+  color: #1d1f23;
   white-space: nowrap;
   text-overflow: ellipsis;
   overflow: hidden;
@@ -3312,7 +3334,7 @@ button {
   margin-top: 4px;
   display: flex;
   align-items: center;
-  color: #6e7684;
+  color: #5b616b;
   font-size: 12px;
   white-space: nowrap;
   text-overflow: ellipsis;
@@ -3331,7 +3353,7 @@ button {
 }
 
 .video-item-root:focus-visible {
-  box-shadow: 0px 0px 0px 2px rgba(242, 107, 29, 0.5);
+  box-shadow: 0px 0px 0px 3px rgba(242, 107, 29, 0.35);
   outline: none !important;
 }
 
@@ -3356,7 +3378,7 @@ button {
   z-index: 999999;
 }
 .video-item-right .copy-link:focus-visible {
-  box-shadow: 0px 0px 0px 2px rgba(242, 107, 29, 0.5);
+  box-shadow: 0px 0px 0px 3px rgba(242, 107, 29, 0.35);
   outline: none !important;
 }
 .video-item-right .more-actions {
@@ -3370,7 +3392,7 @@ button {
   justify-content: center;
 }
 .video-item-right .more-actions:focus-visible {
-  box-shadow: 0px 0px 0px 2px rgba(242, 107, 29, 0.5);
+  box-shadow: 0px 0px 0px 3px rgba(242, 107, 29, 0.35);
   outline: none !important;
 }
 
@@ -3381,8 +3403,10 @@ button {
 
 .main-button {
   width: 100%;
-  height: 45px;
-  border-radius: 30px;
+  height: 46px;
+  font-family: "Clapper-Bold", system-ui, sans-serif;
+  font-size: 14px;
+  border-radius: 12px;
   display: flex;
   flex-direction: row;
   justify-content: center;
@@ -3398,10 +3422,17 @@ button {
 }
 .main-button .main-button-shortcut {
   position: absolute;
-  font-size: 12px;
-  right: 16px;
+  font-family: "Clapper-Medium", system-ui, sans-serif;
+  font-size: 11px;
+  right: 12px;
   color: #fff;
-  opacity: 0.7;
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: 6px;
+  padding: 3px 6px;
+  letter-spacing: 0.02em;
+}
+.main-button .main-button-shortcut:empty {
+  display: none;
 }
 .main-button:hover {
   cursor: pointer;
@@ -3412,7 +3443,7 @@ button {
 }
 
 .main-button:focus {
-  box-shadow: 0px 0px 0px 2px rgba(242, 107, 29, 0.5) !important;
+  box-shadow: 0px 0px 0px 3px rgba(242, 107, 29, 0.35) !important;
 }
 
 @property --x {
@@ -3426,14 +3457,34 @@ button {
   initial-value: 0%;
 }
 .recording-button {
-  margin-top: 8px;
-  filter: drop-shadow(0px 4px 20px rgba(242, 107, 29, 0.5));
-  background: radial-gradient(127.41% 127.78% at 35.44% 0%, #ffb52e 23.13%, #f78a26 46.35%, #f26b1d 74.48%, #e0431f 100%);
-  animation: 0;
-  animation: background-size 6s ease-in-out infinite;
-  animation-play-state: paused;
+  margin-top: 12px;
+  background: linear-gradient(180deg, #f57a2c 0%, #f26b1d 100%);
+  box-shadow: inset 0px 1px 0px rgba(255, 255, 255, 0.22), 0px 1px 2px rgba(17, 18, 21, 0.12);
+  transition: background 0.15s ease, transform 0.1s ease;
   position: relative;
   z-index: 2;
+}
+.recording-button .main-button-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+.recording-button .main-button-label::before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0px 0px 0px 3px rgba(255, 255, 255, 0.25);
+}
+.recording-button.no-dot .main-button-label::before {
+  display: none;
+}
+.recording-button:hover:not(:disabled) {
+  background: linear-gradient(180deg, #f2702a 0%, #e25f14 100%);
+}
+.recording-button:active:not(:disabled) {
+  transform: translateY(1px);
 }
 
 @keyframes background-size {
@@ -3451,10 +3502,6 @@ button {
     background-position: 0% 0%;
   }
 }
-.recording-button:hover {
-  animation-play-state: running !important;
-}
-
 .recording-button:before {
   content: "";
   position: absolute;
@@ -3464,12 +3511,8 @@ button {
   width: 100%;
   height: 100%;
   box-sizing: border-box;
-  border-radius: 30px;
+  border-radius: 12px;
   transition: all 0.25s ease-in-out;
-}
-
-.recording-button:hover:before {
-  box-shadow: 0px 0px 0px 4px rgba(242, 107, 29, 0.25);
 }
 
 @keyframes pulse-animation {
@@ -3509,13 +3552,13 @@ button {
   }
 }
 .dashboard-button {
-  background: #29292f;
+  background: #1d1f23;
   box-shadow: 0px 0px 0px 0px rgba(41, 41, 47, 0.25);
   transition: all 0.25s ease-in-out;
 }
 
 .dashboard-button:hover {
-  box-shadow: 0px 0px 0px 4px rgba(41, 41, 47, 0.25);
+  background: #000;
 }
 
 .alarm-time-button {
@@ -3527,7 +3570,7 @@ button {
   position: absolute;
   color: #fff;
   opacity: 0.7;
-  font-family: "Satoshi-Medium", sans-serif;
+  font-family: "Clapper-Medium", system-ui, sans-serif;
   font-size: 12px;
   left: 6px;
 }
@@ -3603,7 +3646,7 @@ button {
   box-sizing: border-box;
 }
 .background-effect:focus-visible {
-  box-shadow: 0px 0px 0px 2px rgba(242, 107, 29, 0.5);
+  box-shadow: 0px 0px 0px 3px rgba(242, 107, 29, 0.35);
 }
 
 .region-dimensions {
@@ -3619,24 +3662,24 @@ button {
   position: relative;
 }
 .region-input input {
-  color: #29292f !important;
-  border-radius: 30px;
+  color: #1d1f23 !important;
+  border-radius: 12px;
   height: 40px;
   box-sizing: border-box;
   position: relative;
   width: 100%;
   padding-left: 18px;
   padding-right: 40px;
-  font-family: "Satoshi-Medium", sans-serif;
+  font-family: "Clapper-Medium", system-ui, sans-serif;
   background-color: #fff;
 }
 .region-input input:focus-visible {
   outline: none;
-  box-shadow: 0px 0px 0px 2px rgba(242, 107, 29, 0.5);
+  box-shadow: 0px 0px 0px 3px rgba(242, 107, 29, 0.35);
 }
 .region-input span {
-  color: #6e7684;
-  font-family: "Satoshi-Medium", sans-serif;
+  color: #5b616b;
+  font-family: "Clapper-Medium", system-ui, sans-serif;
   position: absolute;
   right: 18px;
   bottom: 12px;
@@ -3656,14 +3699,14 @@ button {
   position: relative;
 }
 .time-set-input input {
-  border-radius: 30px;
+  border-radius: 12px;
   height: 40px;
   box-sizing: border-box;
   position: relative;
   width: 100%;
   padding-left: 18px;
   padding-right: 40px;
-  font-family: "Satoshi-Medium", sans-serif;
+  font-family: "Clapper-Medium", system-ui, sans-serif;
   background-color: #fff;
   -webkit-appearance: textfield;
   -moz-appearance: textfield;
@@ -3671,11 +3714,11 @@ button {
 }
 .time-set-input input:focus-visible {
   outline: none;
-  box-shadow: 0px 0px 0px 2px rgba(242, 107, 29, 0.5);
+  box-shadow: 0px 0px 0px 3px rgba(242, 107, 29, 0.35);
 }
 .time-set-input span {
-  color: #6e7684;
-  font-family: "Satoshi-Medium", sans-serif;
+  color: #5b616b;
+  font-family: "Clapper-Medium", system-ui, sans-serif;
   position: absolute;
   right: 18px;
   bottom: 12px;
@@ -3683,12 +3726,12 @@ button {
 }
 
 .TooltipContent {
-  border-radius: 30px;
-  background-color: #29292f;
+  border-radius: 12px;
+  background-color: #1d1f23;
   padding: 8px 13px;
   font-size: 12px;
   line-height: 1;
-  font-family: "Satoshi-Medium", sans-serif;
+  font-family: "Clapper-Medium", system-ui, sans-serif;
   z-index: 99999999 !important;
   color: #fff;
   box-shadow: hsla(206, 22%, 7%, 0.35) 0px 10px 38px -10px, hsla(206, 22%, 7%, 0.2) 0px 10px 20px -15px;
@@ -3778,6 +3821,104 @@ button {
   visibility: hidden !important;
 }
 
+.ClapperSignIn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 52px 24px 22px;
+}
+.ClapperSignIn .ClapperSignInTitle {
+  margin: 0;
+  font-family: "Clapper-Bold", system-ui, sans-serif;
+  font-size: 17px;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: #1d1f23;
+}
+.ClapperSignIn .ClapperSignInText {
+  margin: 8px 0 0;
+  max-width: 270px;
+  font-family: "Clapper-Regular", system-ui, sans-serif;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: #5b616b;
+}
+.ClapperSignIn .ClapperSignInButton {
+  margin-top: 22px;
+}
+.ClapperSignIn .ClapperSignInNote,
+.ClapperSignIn .ClapperSignInError {
+  margin: 12px 0 0;
+  font-family: "Clapper-Regular", system-ui, sans-serif;
+  font-size: 12px;
+  line-height: 1.4;
+  color: #868c96;
+}
+.ClapperSignIn .ClapperSignInError {
+  color: #c93a31;
+}
+
+.ClapperAccountRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px 14px;
+  border-top: 1px solid #e4e6ea;
+  background: #fff;
+  border-bottom-left-radius: 20px;
+  border-bottom-right-radius: 20px;
+}
+.ClapperAccountRow .ClapperAvatar {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgba(242, 107, 29, 0.1);
+  color: #f26b1d;
+  font-family: "Clapper-Bold", system-ui, sans-serif;
+  font-size: 12.5px;
+}
+.ClapperAccountRow .ClapperAccountText {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+.ClapperAccountRow .ClapperAccountName,
+.ClapperAccountRow .ClapperAccountMeta {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ClapperAccountRow .ClapperAccountName {
+  font-family: "Clapper-Medium", system-ui, sans-serif;
+  font-size: 13px;
+  color: #1d1f23;
+}
+.ClapperAccountRow .ClapperAccountMeta {
+  font-family: "Clapper-Regular", system-ui, sans-serif;
+  font-size: 11.5px;
+  color: #868c96;
+  margin-top: 1px;
+}
+.ClapperAccountRow .ClapperAccountAction {
+  flex-shrink: 0;
+  font-family: "Clapper-Medium", system-ui, sans-serif;
+  font-size: 12px;
+  color: #5b616b;
+  padding: 5px 7px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.ClapperAccountRow .ClapperAccountAction:hover {
+  background: #eef0f2;
+  color: #1d1f23;
+}
+.ClapperAccountRow .ClapperAccountAction:focus-visible {
+  box-shadow: 0px 0px 0px 3px rgba(242, 107, 29, 0.35);
+}
+
 .CanvasContainer {
   width: 100%;
   height: 100%;
@@ -3839,7 +3980,7 @@ button {
   position: absolute;
   left: 10px;
   top: 10px;
-  border-radius: 30px;
+  border-radius: 12px;
   backdrop-filter: blur(10px);
   z-index: 99999999999;
   opacity: 0;
@@ -3876,7 +4017,7 @@ button {
   background-color: rgba(124, 139, 165, 0);
 }
 .CameraToggleItem svg, .CameraToolbarButton svg {
-  color: #9797a4;
+  color: #868c96;
 }
 .CameraToggleItem:hover, .CameraToolbarButton:hover {
   background-color: rgba(124, 139, 165, 0.2) !important;
@@ -3899,7 +4040,7 @@ button {
 
 .CameraToggleItem:focus-visible, .CameraToggleButton:focus-visible {
   position: relative;
-  box-shadow: 0px 0px 0px 2px rgba(242, 107, 29, 0.5);
+  box-shadow: 0px 0px 0px 3px rgba(242, 107, 29, 0.35);
 }
 
 .CameraToggleGroup {
@@ -3985,7 +4126,7 @@ button {
   bottom: 0px;
   margin: auto;
   font-weight: 300 !important;
-  font-family: "Satoshi-Light", sans-serif !important;
+  font-family: "Clapper-Regular", system-ui, sans-serif !important;
   font-size: 48px !important;
   line-height: 60px !important;
   letter-spacing: normal !important;
@@ -4089,8 +4230,8 @@ button {
   text-align: center;
   display: block;
   padding: 10px 20px;
-  font-family: "Satoshi-Medium", sans-serif;
-  font-size: 14px;
+  font-family: "Clapper-Medium", system-ui, sans-serif;
+  font-size: 13.5px;
   line-height: 1.4;
   letter-spacing: normal;
   text-transform: none;
@@ -4135,17 +4276,17 @@ button {
 
 .AlertDialogTitle {
   margin: 0;
-  color: #29292f;
-  font-size: 14px;
+  color: #1d1f23;
+  font-size: 13.5px;
   line-height: 1.4;
-  font-family: "Satoshi-Bold", sans-serif;
+  font-family: "Clapper-Bold", system-ui, sans-serif;
   font-weight: 700;
 }
 
 .AlertDialogDescription {
   margin-bottom: 20px;
-  color: #6e7684;
-  font-size: 14px;
+  color: #5b616b;
+  font-size: 13.5px;
   line-height: 1.5;
 }
 .AlertDialogDescription a {
@@ -4177,7 +4318,7 @@ button {
   cursor: pointer;
 }
 .Button.blue:focus {
-  box-shadow: 0px 0px 0px 2px rgba(242, 107, 29, 0.5);
+  box-shadow: 0px 0px 0px 3px rgba(242, 107, 29, 0.35);
 }
 
 .Button.red {
@@ -4191,12 +4332,12 @@ button {
 }
 
 .Button.red:focus {
-  box-shadow: 0px 0px 0px 2px rgba(242, 107, 29, 0.5);
+  box-shadow: 0px 0px 0px 3px rgba(242, 107, 29, 0.35);
 }
 
 .Button.grey {
   background: rgba(110, 118, 132, 0.1);
-  color: #6e7684;
+  color: #5b616b;
 }
 
 .Button.grey:hover {
@@ -4205,7 +4346,7 @@ button {
 }
 
 .Button.grey:focus {
-  box-shadow: 0px 0px 0px 2px rgba(242, 107, 29, 0.5);
+  box-shadow: 0px 0px 0px 3px rgba(242, 107, 29, 0.35);
 }
 
 @keyframes overlayShow {
@@ -4236,8 +4377,8 @@ button {
   line-height: 1;
   font-weight: 500;
   height: 35px;
-  color: #6e7684;
-  font-family: "Satoshi-Medium", sans-serif;
+  color: #5b616b;
+  font-family: "Clapper-Medium", system-ui, sans-serif;
 }
 .SideButtonModal:hover {
   cursor: pointer;
@@ -4355,9 +4496,9 @@ button {
 }
 
 .warning-root {
-  background-color: #29292f;
+  background-color: #1d1f23;
   color: #fff;
-  border-radius: 30px;
+  border-radius: 12px;
   box-shadow: hsla(206, 22%, 7%, 0.35) 0px 10px 38px -10px, hsla(206, 22%, 7%, 0.2) 0px 10px 20px -15px;
   padding: 14px 20px;
   display: flex;
@@ -4458,20 +4599,20 @@ button {
 }
 .warning-title {
   color: #fff;
-  font-family: "Satoshi-Medium", sans-serif;
+  font-family: "Clapper-Medium", system-ui, sans-serif;
   line-height: 1.4;
 }
 
 .warning-description {
   color: #fff;
   opacity: 0.8;
-  font-family: "Satoshi-Medium", sans-serif;
+  font-family: "Clapper-Medium", system-ui, sans-serif;
   line-height: 1.5;
 }
 
 .ToastAction {
   color: #fff;
-  font-family: "Satoshi-Medium", sans-serif;
+  font-family: "Clapper-Medium", system-ui, sans-serif;
   text-align: right;
   background-color: #51515f;
   padding: 0px 12px !important;
@@ -4540,7 +4681,7 @@ button {
   padding-bottom: 12px;
   border-radius: 15px;
   z-index: 99999;
-  font-family: "Satoshi-Medium", sans-serif;
+  font-family: "Clapper-Medium", sans-serif;
   color: #29292f;
   box-shadow: 0px 10px 38px -10px rgba(22, 23, 24, 0.35), 0px 10px 20px -15px rgba(22, 23, 24, 0.2);
   animation-duration: 400ms;
@@ -4605,30 +4746,30 @@ button {
 .driver-popover.ScreenityOnboardingPopover,
 .ScreenityOnboardingPopover,
 .onboarding-popover {
-  border-radius: 30px !important;
+  border-radius: 12px !important;
   background: #fff !important;
-  color: #29292f !important;
-  font-family: "Satoshi-Regular", sans-serif !important;
+  color: #1d1f23 !important;
+  font-family: "Clapper-Regular", system-ui, sans-serif !important;
   box-shadow: 0 4px 20px rgba(38, 38, 52, 0.08) !important;
   padding: 20px !important;
   max-width: 340px !important;
-  font-size: 14px !important;
+  font-size: 13.5px !important;
   z-index: 99999999999 !important;
 }
 .driver-popover.ScreenityOnboardingPopover .driver-popover-title,
 .ScreenityOnboardingPopover .driver-popover-title,
 .onboarding-popover .driver-popover-title {
   font-size: 1rem !important;
-  font-family: "Satoshi-Medium", sans-serif !important;
+  font-family: "Clapper-Medium", system-ui, sans-serif !important;
   margin-bottom: 12px !important;
-  color: #29292f !important;
+  color: #1d1f23 !important;
 }
 .driver-popover.ScreenityOnboardingPopover .driver-popover-description,
 .ScreenityOnboardingPopover .driver-popover-description,
 .onboarding-popover .driver-popover-description {
-  font-size: 14px !important;
-  font-family: "Satoshi-Medium", sans-serif !important;
-  color: #6e7684 !important;
+  font-size: 13.5px !important;
+  font-family: "Clapper-Medium", system-ui, sans-serif !important;
+  color: #5b616b !important;
   line-height: 1.5 !important;
   margin-bottom: 18px !important;
 }
@@ -4636,7 +4777,7 @@ button {
 .ScreenityOnboardingPopover .driver-popover-description a,
 .onboarding-popover .driver-popover-description a {
   color: #f26b1d !important;
-  font-family: "Satoshi-Bold", sans-serif !important;
+  font-family: "Clapper-Bold", system-ui, sans-serif !important;
   text-decoration: none !important;
 }
 .driver-popover.ScreenityOnboardingPopover .driver-popover-close-btn,
@@ -4644,7 +4785,7 @@ button {
 .onboarding-popover .driver-popover-close-btn {
   top: 14px;
   right: 12px;
-  color: #6e7684 !important;
+  color: #5b616b !important;
   font-size: 1.5rem !important;
 }
 .driver-popover.ScreenityOnboardingPopover .driver-popover-arrow,
@@ -4708,8 +4849,8 @@ button {
 .ScreenityOnboardingPopover .driver-popover-progress-text,
 .onboarding-popover .driver-popover-progress-text {
   font-size: 0.8rem !important;
-  font-family: "Satoshi-Medium", sans-serif !important;
-  color: #6e7684 !important;
+  font-family: "Clapper-Medium", system-ui, sans-serif !important;
+  color: #5b616b !important;
   opacity: 0.7 !important;
   margin-top: 2px !important;
 }
@@ -4740,7 +4881,7 @@ button {
   border: none !important;
   padding: 10px 14px !important;
   border-radius: 30px !important;
-  font-family: "Satoshi-Medium", sans-serif !important;
+  font-family: "Clapper-Medium", system-ui, sans-serif !important;
   font-weight: 500 !important;
   cursor: pointer !important;
   font-size: 0.875rem !important;
@@ -4755,19 +4896,19 @@ button {
 .ScreenityOnboardingPopover .driver-popover-footer .driver-popover-navigation-btns .driver-popover-prev-btn,
 .onboarding-popover .driver-popover-footer .driver-popover-navigation-btns .driver-popover-prev-btn {
   background-color: transparent !important;
-  color: #29292f !important;
-  border: 1px solid #e8e8e8 !important;
+  color: #1d1f23 !important;
+  border: 1px solid #e4e6ea !important;
 }
 .driver-popover.ScreenityOnboardingPopover .driver-popover-footer .driver-popover-navigation-btns .driver-popover-prev-btn:hover,
 .ScreenityOnboardingPopover .driver-popover-footer .driver-popover-navigation-btns .driver-popover-prev-btn:hover,
 .onboarding-popover .driver-popover-footer .driver-popover-navigation-btns .driver-popover-prev-btn:hover {
-  background: #f6f7fb !important;
+  background: #f4f5f7 !important;
 }
 .driver-popover.ScreenityOnboardingPopover .driver-popover-footer .driver-popover-navigation-btns .driver-popover-close-btn,
 .ScreenityOnboardingPopover .driver-popover-footer .driver-popover-navigation-btns .driver-popover-close-btn,
 .onboarding-popover .driver-popover-footer .driver-popover-navigation-btns .driver-popover-close-btn {
   background-color: transparent !important;
-  color: #6e7684 !important;
+  color: #5b616b !important;
 }
 
 .driver-overlay {

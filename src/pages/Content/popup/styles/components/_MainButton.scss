@@ -3,7 +3,9 @@
 
 .main-button {
 	width: 100%;
-	height: 45px;
+	height: 46px;
+	font-family: $font-bold;
+	font-size: 14px;
 	border-radius: $container-border-radius;
 	display: flex;
 	flex-direction: row;
@@ -21,10 +23,17 @@
 	}
 	.main-button-shortcut {
 		position: absolute;
-		font-size: $font-size-small;
-		right: $spacing-05;
+		font-family: $font-medium;
+		font-size: 11px;
+		right: $spacing-04;
 		color: $color-text-contrast;
-		opacity: .7;
+		background: rgba(255, 255, 255, .18);
+		border-radius: 6px;
+		padding: 3px 6px;
+		letter-spacing: .02em;
+	}
+	.main-button-shortcut:empty {
+		display: none;
 	}
 	&:hover {
 		cursor: pointer;
@@ -49,15 +58,37 @@
   initial-value: 0%;
 }
 
+// The one loud thing in the panel: Clapper orange, a record dot, no glow.
 .recording-button {
-	margin-top: $spacing-03;
-	filter: $gradient-shadow-primary;
-	background:radial-gradient(127.41% 127.78% at 35.44% 0%, #ffb52e 23.13%, #f78a26 46.35%, #f26b1d 74.48%, #e0431f 100%);
-	animation: 0;
-	animation: background-size 6s ease-in-out infinite;
-	animation-play-state: paused;
+	margin-top: $spacing-04;
+	background: linear-gradient(180deg, #f57a2c 0%, $color-primary 100%);
+	box-shadow: inset 0px 1px 0px rgba(255, 255, 255, .22), 0px 1px 2px rgba(17, 18, 21, .12);
+	transition: background .15s ease, transform .1s ease;
 	position: relative;
 	z-index: 2;
+
+	.main-button-label {
+		display: inline-flex;
+		align-items: center;
+		gap: 9px;
+	}
+	.main-button-label::before {
+		content: "";
+		width: 9px;
+		height: 9px;
+		border-radius: 50%;
+		background: #fff;
+		box-shadow: 0px 0px 0px 3px rgba(255, 255, 255, .25);
+	}
+	&.no-dot .main-button-label::before {
+		display: none;
+	}
+	&:hover:not(:disabled) {
+		background: linear-gradient(180deg, #f2702a 0%, $color-primary-hover 100%);
+	}
+	&:active:not(:disabled) {
+		transform: translateY(1px);
+	}
 }
 @keyframes background-size {
 	/* Animate scale and position in and out looping */
@@ -76,9 +107,7 @@
 	}
 }
 
-.recording-button:hover {
-	animation-play-state: running!important;
-}
+
 .recording-button:before {
 	content: "";
 	position: absolute;
@@ -91,9 +120,7 @@
 	border-radius: $container-border-radius;
 	transition: all .25s ease-in-out;
 }
-.recording-button:hover:before {
-	box-shadow: 0px 0px 0px 4px rgba(242, 107, 29, 0.25);
-}
+
 @keyframes pulse-animation {
 	0% {
 		box-shadow: 0px 0px 0px 2px rgba(242, 107, 29, 0.25);
@@ -137,7 +164,7 @@
 	transition: all .25s ease-in-out;
 }
 .dashboard-button:hover {
-	box-shadow: 0px 0px 0px 4px rgba(41, 41, 47, 0.25);
+	background: #000;
 }
 
 .alarm-time-button {

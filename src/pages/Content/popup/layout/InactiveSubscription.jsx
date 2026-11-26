@@ -80,7 +80,7 @@ const InactiveSubscription = ({
                 "Your videos and data will be permanently deleted on "}
               <strong
                 style={{
-                  fontFamily: "Satoshi-Bold, sans-serif",
+                  fontFamily: "Clapper-Bold, sans-serif",
                 }}
               >
                 {formattedDate}

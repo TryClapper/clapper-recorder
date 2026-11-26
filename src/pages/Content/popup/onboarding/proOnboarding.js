@@ -298,7 +298,7 @@ const ensureDriverStyles = () => {
       max-width: 340px !important;
       background: var(--color-background, #f9fafb) !important;
       color: var(--color-text-primary, #1f2430) !important;
-      font-family: "Satoshi-Medium", sans-serif !important;
+      font-family: "Clapper-Medium", sans-serif !important;
       box-shadow: 0px 4px 30px rgba(30, 31, 37, 0.12) !important;
       padding: 20px !important;
       font-size: 14px !important;
@@ -318,7 +318,7 @@ const ensureDriverStyles = () => {
     .driver-popover.ScreenityOnboardingPopover .driver-popover-title,
     .ScreenityOnboardingPopover .driver-popover-title {
       font-size: 16px !important;
-      font-family: "Satoshi-Medium", sans-serif !important;
+      font-family: "Clapper-Medium", sans-serif !important;
       font-weight: 500 !important;
       margin-bottom: 12px !important;
       color: var(--color-text-primary, #1f2430) !important;
@@ -326,7 +326,7 @@ const ensureDriverStyles = () => {
     .driver-popover.ScreenityOnboardingPopover .driver-popover-description,
     .ScreenityOnboardingPopover .driver-popover-description {
       font-size: 14px !important;
-      font-family: "Satoshi-Medium", sans-serif !important;
+      font-family: "Clapper-Medium", sans-serif !important;
       font-weight: 500 !important;
       color: var(--color-text-secondary, #667085) !important;
       line-height: 1.5 !important;
@@ -345,7 +345,7 @@ const ensureDriverStyles = () => {
     .driver-popover.ScreenityOnboardingPopover .driver-popover-progress-text,
     .ScreenityOnboardingPopover .driver-popover-progress-text {
       font-size: 12px !important;
-      font-family: "Satoshi-Medium", sans-serif !important;
+      font-family: "Clapper-Medium", sans-serif !important;
       color: var(--color-text-secondary, #667085) !important;
       opacity: 0.7 !important;
     }

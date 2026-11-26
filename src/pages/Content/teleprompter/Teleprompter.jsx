@@ -23,7 +23,7 @@ const msg = (key, fallback) => chrome.i18n.getMessage(key) || fallback;
 
 const LEAD_IN_SECONDS = 3;
 const FONT_STACK =
-  '"Satoshi-Medium", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif';
+  '"Clapper-Medium", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif';
 const SURFACE = "#1b1b1f";
 const HAIRLINE = "rgb(255 255 255 / 8%)";
 const PRIMARY = "#f26b1d";

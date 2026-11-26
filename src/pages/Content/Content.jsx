@@ -36,14 +36,14 @@ const Content = () => {
 				transition: unset;
 			}
 			.screenity-shadow-dom .TooltipContent {
-  border-radius: 30px!important;
-	background-color: #29292F!important;
+  border-radius: 8px!important;
+	background-color: #1d1f23!important;
   padding: 10px 15px!important;
   font-size: 12px;
 	margin-bottom: 10px!important;
 	bottom: 100px;
   line-height: 1;
-	font-family: 'Satoshi-Medium', sans-serif;
+	font-family: 'Clapper-Medium', sans-serif;
 	z-index: 99999999!important;
   color: #FFF;
   box-shadow: hsl(206 22% 7% / 35%) 0px 10px 38px -10px, hsl(206 22% 7% / 20%) 0px 10px 20px -15px!important;
@@ -130,7 +130,7 @@ const Content = () => {
   padding-top: 12px;
   padding-bottom: 12px;
   border-radius: 15px;
-  font-family: 'Satoshi-Medium', sans-serif;
+  font-family: 'Clapper-Medium', sans-serif;
   color: #29292F;
   box-shadow: 0px 10px 38px -10px rgba(22, 23, 24, 0.35),
     0px 10px 20px -15px rgba(22, 23, 24, 0.2);

@@ -1,0 +1,102 @@
+@use "../../../styles/_variables" as *;
+
+.ClapperSignIn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 52px 24px 22px;
+
+  .ClapperSignInTitle {
+    margin: 0;
+    font-family: $font-bold;
+    font-size: 17px;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    color: $color-text-primary;
+  }
+  .ClapperSignInText {
+    margin: 8px 0 0;
+    max-width: 270px;
+    font-family: $font-light;
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: $color-text-secondary;
+  }
+  .ClapperSignInButton {
+    margin-top: 22px;
+  }
+  .ClapperSignInNote,
+  .ClapperSignInError {
+    margin: 12px 0 0;
+    font-family: $font-light;
+    font-size: 12px;
+    line-height: 1.4;
+    color: $color-text-muted;
+  }
+  .ClapperSignInError {
+    color: $color-red;
+  }
+}
+
+.ClapperAccountRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px 14px;
+  border-top: 1px solid $color-border;
+  background: $color-background;
+  border-bottom-left-radius: $panel-radius;
+  border-bottom-right-radius: $panel-radius;
+
+  .ClapperAvatar {
+    width: 28px;
+    height: 28px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: $color-primary-transparent;
+    color: $color-primary;
+    font-family: $font-bold;
+    font-size: 12.5px;
+  }
+  .ClapperAccountText {
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+  .ClapperAccountName,
+  .ClapperAccountMeta {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .ClapperAccountName {
+    font-family: $font-medium;
+    font-size: 13px;
+    color: $color-text-primary;
+  }
+  .ClapperAccountMeta {
+    font-family: $font-light;
+    font-size: 11.5px;
+    color: $color-text-muted;
+    margin-top: 1px;
+  }
+  .ClapperAccountAction {
+    flex-shrink: 0;
+    font-family: $font-medium;
+    font-size: 12px;
+    color: $color-text-secondary;
+    padding: 5px 7px;
+    border-radius: 6px;
+    cursor: pointer;
+
+    &:hover {
+      background: $color-hover;
+      color: $color-text-primary;
+    }
+    &:focus-visible {
+      box-shadow: $focus-border;
+    }
+  }
+}

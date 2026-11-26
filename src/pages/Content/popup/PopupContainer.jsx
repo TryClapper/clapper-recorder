@@ -38,9 +38,10 @@ import {
 
 import { contentStateContext } from "../context/ContentState";
 import { HELP_CENTER_URL } from "../../utils/helpLinks";
-import ClapperAccount from "./components/ClapperAccount";
+import { ClapperAccountRow, ClapperSignIn, useClapperAccount } from "./components/ClapperAccount";
 
 const PopupContainer = (props) => {
+  const clapper = useClapperAccount(); // signed out: the panel is only the sign-in
   const [contentState, setContentState] = useContext(contentStateContext);
   const contentStateRef = useRef(contentState);
   const [tab, setTab] = useState("record");
@@ -521,7 +522,9 @@ const PopupContainer = (props) => {
           </div>
           <div className="popup-nav"></div>
           <div className="popup-content">
-            {showWelcomeSplash ? (
+            {clapper === undefined ? null : !clapper ? (
+              <ClapperSignIn />
+            ) : showWelcomeSplash ? (
               <Welcome
                 setOnboarding={() => {
                   setOnboarding(false);
@@ -663,7 +666,7 @@ const PopupContainer = (props) => {
                 </Tabs.Content>
               </Tabs.Root>
             )}
-            {!showWelcomeSplash && <ClapperAccount />}
+            {clapper && !showWelcomeSplash && <ClapperAccountRow account={clapper} />}
           </div>
           {contentState.settingsOpen && (
             <div

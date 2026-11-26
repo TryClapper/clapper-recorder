@@ -24,32 +24,56 @@
   "chrome-extension://__MSG_@@extension_id__/assets/fonts/GloriaHallelujah-Regular"
 );
 
+/* Clapper: Inter, as in the Clapper app (OFL) */
+@font-face {
+  font-family: "Clapper-Regular";
+  src: url("chrome-extension://__MSG_@@extension_id__/assets/fonts/inter-latin-400-normal.woff2") format("woff2");
+  font-weight: normal;
+  font-style: normal;
+}
+@font-face {
+  font-family: "Clapper-Medium";
+  src: url("chrome-extension://__MSG_@@extension_id__/assets/fonts/inter-latin-500-normal.woff2") format("woff2");
+  font-weight: normal;
+  font-style: normal;
+}
+@font-face {
+  font-family: "Clapper-Bold";
+  src: url("chrome-extension://__MSG_@@extension_id__/assets/fonts/inter-latin-600-normal.woff2") format("woff2");
+  font-weight: normal;
+  font-style: normal;
+}
+
 /* Colors */
 $color-background: #fff;
-$color-light-grey: #f6f7fb;
+$color-light-grey: #f4f5f7;
 $color-primary: #f26b1d;
-$color-border: #e8e8e8;
+$color-border: #e4e6ea;
+$color-border-strong: #d3d6dc;
+$color-hover: #eef0f2;
 $color-text-contrast: #fff;
-$color-text-primary: #29292f;
-$color-text-secondary: #6e7684;
-$color-red: #d2234d;
-$color-red-light: #faf0f4;
+$color-text-primary: #1d1f23;
+$color-text-secondary: #5b616b;
+$color-text-muted: #868c96;
+$color-red: #c93a31;
+$color-red-light: #fcebea;
 $color-primary-transparent: rgba(242, 107, 29, 0.1);
-$color-icon: #9797a4;
+$color-icon: #868c96;
+$color-primary-hover: #e25f14;
 
 /* Font */
 //$font-size-normal: 0.875rem;
 //$font-size-small: 0.75rem;
-$font-size-normal: 14px;
+$font-size-normal: 13.5px;
 $font-size-detail: 0.8rem;
 $font-size-small: 12px;
 $font-weight-bold: 700;
 $font-weight-normal: 500;
 $font-weight-light: 400;
-$font-light: "Satoshi-Light", sans-serif;
-$font-medium: "Satoshi-Medium", sans-serif;
-$font-regular: "Satoshi-Regular", sans-serif;
-$font-bold: "Satoshi-Bold", sans-serif;
+$font-light: "Clapper-Regular", system-ui, sans-serif;
+$font-medium: "Clapper-Medium", system-ui, sans-serif;
+$font-regular: "Clapper-Regular", system-ui, sans-serif;
+$font-bold: "Clapper-Bold", system-ui, sans-serif;
 
 /* Spacing */
 /*
@@ -66,10 +90,11 @@ $spacing-04: 12px;
 $spacing-05: 16px;
 
 /* Container */
-$container-border-radius: 30px;
+$container-border-radius: 12px;
+$panel-radius: 20px;
 $container-border: 1px solid $color-border;
-$container-shadow: drop-shadow(0px 4px 100px rgba(0, 0, 0, 0.35));
-$container-shadow-focus: 2px 2px 10px rgba(0, 0, 0, 0.1);
+$container-shadow: drop-shadow(0px 16px 40px rgba(17, 18, 21, 0.18)) drop-shadow(0px 1px 3px rgba(17, 18, 21, 0.1));
+$container-shadow-focus: 0px 1px 2px rgba(17, 18, 21, 0.08), 0px 0px 0px 1px #e4e6ea;
 $container-soft-shadow: 0 4px 20px rgb(38 38 52 / 8%);
 
 /* Gradients */
@@ -80,10 +105,10 @@ $gradient-primary: radial-gradient(
   #f26b1d 74.48%,
   #e0431f 100%
 );
-$gradient-shadow-primary: drop-shadow(0px 4px 20px rgba(242, 107, 29, 0.5));
+$gradient-shadow-primary: none;
 
 /* Events */
-$focus-border: 0px 0px 0px 2px rgba(242, 107, 29, 0.5);
+$focus-border: 0px 0px 0px 3px rgba(242, 107, 29, 0.35);
 $focus-inner-border: inset 0px 0px 0px 2px rgba(242, 107, 29, 0.5);
 
 /* Z-index */

@@ -92,12 +92,12 @@ input {
 /* Pill animation */
 .pill-anim {
   position: absolute;
-  height: 32px;
+  height: 30px;
   top: 0px;
   bottom: 0px;
   margin-top: auto;
   margin-bottom: auto;
-  border-radius: 30px;
+  border-radius: 7px;
   background: $color-background;
   box-shadow: $container-shadow-focus;
   transition: all 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
@@ -123,16 +123,17 @@ input {
   margin-top: 40px;
 }
 .TabsList.tl {
-  border-radius: 30px;
+  border-radius: 10px;
   background: $color-light-grey;
-  padding: 6px;
+  padding: 4px;
   font-family: $font-bold;
   position: relative;
 }
 .TabsTrigger.tl {
-  border-radius: 30px;
+  border-radius: 7px;
   background: transparent;
-  height: 32px;
+  height: 30px;
+  font-size: 13px;
   display: flex;
   align-items: center;
   padding-left: 16px;
@@ -192,17 +193,17 @@ input {
   }
   .TabsTrigger:hover {
     background: $color-light-grey;
-    border-top-right-radius: 15px;
-    border-top-left-radius: 15px;
+    border-top-right-radius: 8px;
+    border-top-left-radius: 8px;
   }
   .TabsTrigger:focus-visible {
-    border-radius: 10px 10px 0px 0px !important;
+    border-radius: 8px 8px 0px 0px !important;
   }
   .TabsTrigger[data-state="active"]::after {
     content: "";
     display: block;
     position: absolute;
-    width: 80%;
+    width: 60%;
     left: 0px;
     right: 0px;
     bottom: 0px;
@@ -231,9 +232,9 @@ input {
   }
   .TabsContent {
     background: $color-light-grey;
-    padding: $spacing-05;
-    border-bottom-left-radius: $container-border-radius;
-    border-bottom-right-radius: $container-border-radius;
+    padding: $spacing-04 $spacing-05 $spacing-05;
+    border-bottom-left-radius: $panel-radius;
+    border-bottom-right-radius: $panel-radius;
     max-height: calc(95vh - 200px);
     overflow-y: overlay;
   }

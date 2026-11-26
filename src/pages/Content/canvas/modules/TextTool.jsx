@@ -46,7 +46,7 @@ const TextTool = (canvas, contentStateRef, setContentState, saveCanvas) => {
     const text = new fabric.Textbox("", {
       left: x,
       top: y,
-      fontFamily: "Satoshi-Medium",
+      fontFamily: "Clapper-Medium",
       fontSize: 20,
       fill: state.color,
       fontWeight: "normal",
