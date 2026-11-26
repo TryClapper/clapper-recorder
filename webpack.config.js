@@ -284,6 +284,15 @@ const config = {
   plugins: [
     new webpack.ProgressPlugin(),
     new webpack.DefinePlugin({
+      // Clapper (sign-in and uploads): a local build talks to the local app, every other build to the live one
+      "process.env.CLAPPER_APP_BASE": JSON.stringify(
+        (
+          process.env.CLAPPER_APP_BASE ||
+          (isDev || process.env.SCREENITY_USE_LOCAL_ENV === "1"
+            ? "http://localhost:5173"
+            : "https://app.tryclapper.co")
+        ).replace(/\/+$/, "")
+      ),
       "process.env.SCREENITY_APP_BASE": JSON.stringify(
         process.env.SCREENITY_APP_BASE
       ),

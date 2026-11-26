@@ -18,6 +18,7 @@ import { initUninstallSurvey } from "./utils/uninstallSurvey";
 import { initRecorderHostWatch } from "./offscreen/hostWatch";
 import { isActiveRecorderAlive } from "./offscreen/recorderHost";
 import { noteSwStart, reportStaleTake } from "./recording/staleTakeReport";
+import { initClapper } from "./clapper";
 
 // Don't tear down an in-flight start on SW restart: a fresh start is
 // mid-setup (recorder tab not loaded yet), not dead. Mirrors the alarm
@@ -329,6 +330,7 @@ const cleanupOrphanOpfsSessions = async () => {
 messageRouter();
 initializeListeners();
 setupHandlers();
+initClapper();
 initCountdownFallback();
 initKeepAwake();
 initLifecycleObserver();

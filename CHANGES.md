@@ -10,3 +10,16 @@ Forked from Screenity at commit `e9abefc` (version 4.8.2), 2026-11-26.
 - The extension accepts messages only from app.tryclapper.co (and the local Clapper app) instead of
   app.screenity.io.
 - The first-run page shows a still picture of the recorder instead of Screenity's animation.
+
+## Sign in to Clapper (0.1.0)
+
+- The panel has a Clapper account row: **Sign in** opens Clapper's Allow page (OAuth 2 with PKCE; the
+  extension registers itself once). Clapper's `/recorder/connected` page hands the result back over
+  `externally_connectable`; the extension checks its state, swaps the code for tokens and closes the tab.
+  Signed in, the row shows the name, workspace and credits, with **Open** and **Sign out**.
+- Tokens are kept under `clapperAuth` (refreshed a minute before they run out); Screenity's own login keys
+  are untouched. A token only works on Clapper's `/api/recorder` routes.
+- The manifest's public `key` fixes the dev build's ID (`ohdliaikocmmfcngphenmjfdfbjappeb`), which Clapper
+  trusts. The Chrome Web Store build drops `key`; its store ID goes in Clapper's `LF_RECORDER_EXTENSION_IDS`.
+- `CLAPPER_APP_BASE` (build time): `http://localhost:5173` for local builds, `https://app.tryclapper.co`
+  otherwise.

@@ -38,6 +38,7 @@ import {
 
 import { contentStateContext } from "../context/ContentState";
 import { HELP_CENTER_URL } from "../../utils/helpLinks";
+import ClapperAccount from "./components/ClapperAccount";
 
 const PopupContainer = (props) => {
   const [contentState, setContentState] = useContext(contentStateContext);
@@ -662,6 +663,7 @@ const PopupContainer = (props) => {
                 </Tabs.Content>
               </Tabs.Root>
             )}
+            {!showWelcomeSplash && <ClapperAccount />}
           </div>
           {contentState.settingsOpen && (
             <div

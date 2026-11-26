@@ -104,7 +104,7 @@
   "externally_connectable": {
     "matches": [
       "https://app.tryclapper.co/*",
-      "http://localhost:5173/*"
+      "http://localhost/*"
     ]
   },
   "optional_permissions": [
@@ -112,5 +112,6 @@
     "desktopCapture",
     "alarms",
     "clipboardWrite"
-  ]
+  ],
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAuSfiv1qIsCemt6hzICXQgVZ8ukFsbmxoKMCI9ulKinZXOd9Iag/kJNgeIucd77eRvtRO9vecW+2aOpbC9gZx6RX0KxAY2zFDMiAjQrz7934Q0tFgwFAr0YlC2DszOUbNw5/YkZnL6aHvIZ2WGDEPM0DKMpLSAuFGtf/7QSCG2SOwUn101rE0O3A9R6klPvYU5lIMHx5fY3Nfw3iffdzATYtib80+PL/3nZa3kisnAH1PyPK0emGYoJdgdbCE6mbl0X8H8OZBvlll5ELEFac5d3ppqThnwfjWcMnb5BX8IVJBHCipBZ5Si19QdCKvWiPEOizTKGkRzVSAL4i2p/5SdQIDAQAB"
 }
