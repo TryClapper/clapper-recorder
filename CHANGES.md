@@ -53,3 +53,9 @@ Forked from Screenity at commit `e9abefc` (version 4.8.2), 2026-11-26.
 - The panel's "Your videos" tab lists the 12 newest recordings in the signed-in workspace (picture, length,
   Recorded / Polishing / Polished, when); each opens its page in Clapper, plus "See all in Clapper".
   Replaces Screenity's local/cloud video list. The panel always shows the Clapper mark at the top.
+
+## First-run page
+
+- setup.html is Clapper's: pin it, sign in to Clapper, record; each step ticks itself off (pinned to the
+  toolbar, signed in, panel opened from the toolbar). Replaces Screenity's "You're all set" page and its old
+  panel picture.
