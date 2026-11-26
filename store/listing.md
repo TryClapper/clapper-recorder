@@ -46,7 +46,7 @@ charged only if it works.
 Clapper Recorder records only after you press Start, and only what you choose in Chrome's own prompt. It
 doesn't collect your browsing history.
 
-Built on Screenity (GPLv3). Source code: [public repo link once published].
+Built on Screenity (GPLv3). Source code: https://github.com/TryClapper/clapper-recorder.
 
 **Website:** https://tryclapper.co  **Support:** the chat on tryclapper.co  **Privacy policy:** https://tryclapper.co/privacy
 
