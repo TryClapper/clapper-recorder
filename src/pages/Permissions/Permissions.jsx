@@ -38,7 +38,9 @@ const Recorder = () => {
     };
   }, []);
 
-  const checkPermissions = async () => {
+  // Clapper: never asks on its own. ``ask`` ({camera, microphone}) is set only when the person pressed Record
+  // or an Allow / Try again button; without it this only reports what Chrome already allows.
+  const checkPermissions = async (ask = null) => {
     // Individually check the camera and microphone permissions using the Permissions API. Then enumerate devices respectively.
     try {
       const cameraPermission = await navigator.permissions.query({
@@ -58,6 +60,14 @@ const Recorder = () => {
 
       // If `Permissions.query()` reports either granted, take the fast
       // path and enumerate.
+      if (ask) {
+        await enumerateDevices(
+          Boolean(ask.camera) || cameraPermission.state === "granted",
+          Boolean(ask.microphone) || microphonePermission.state === "granted",
+          true
+        );
+        return;
+      }
       if (
         cameraPermission.state === "granted" ||
         microphonePermission.state === "granted"
@@ -71,11 +81,25 @@ const Recorder = () => {
 
       // permissions.query() asks the iframe's own origin and reports
       // "prompt"/"denied" even when getUserMedia would succeed via
-      // the parent's `allow="camera *; microphone *"`. Probing is left
-      // to enumerateDevices, which tries each kind on its own.
-      await enumerateDevices(true, true);
+      // the parent's `allow="camera *; microphone *"`. Labels only
+      // appear once granted, so they settle it without asking.
+      const known = await navigator.mediaDevices.enumerateDevices();
+      const labelled = (kind) => known.some((d) => d.kind === kind && d.label);
+      if (labelled("videoinput") || labelled("audioinput")) {
+        await enumerateDevices(labelled("videoinput"), labelled("audioinput"));
+        return;
+      }
+      chrome.runtime.sendMessage({
+        type: "screenity-permissions",
+        success: false,
+        error: "NotAsked",
+        refused: {
+          camera: cameraPermission.state === "denied",
+          microphone: microphonePermission.state === "denied",
+        },
+      });
     } catch (err) {
-      await enumerateDevices();
+      if (ask) await enumerateDevices(Boolean(ask.camera), Boolean(ask.microphone), true);
     }
   };
 
@@ -99,7 +123,7 @@ const Recorder = () => {
     return { error: new Error("unreachable") };
   };
 
-  const enumerateDevices = async (camGranted = true, micGranted = true) => {
+  const enumerateDevices = async (camGranted = true, micGranted = true, asked = false) => {
     const streams = [];
     let camOk = false;
     let micOk = false;
@@ -189,6 +213,7 @@ const Recorder = () => {
         success: false,
         error: lastError?.name || "unknown",
         refused: refusedNow,
+        asked,
       });
       return;
     }
@@ -214,6 +239,7 @@ const Recorder = () => {
       cameraPermission: camOk,
       microphonePermission: micOk,
       refused: refusedNow,
+      asked,
     });
   };
 
@@ -227,7 +253,7 @@ const Recorder = () => {
       // and a second request would ask the person again.
       if (checking) return;
       checking = true;
-      Promise.resolve(checkPermissions()).finally(() => {
+      Promise.resolve(checkPermissions(message.ask || null)).finally(() => {
         checking = false;
       });
     }

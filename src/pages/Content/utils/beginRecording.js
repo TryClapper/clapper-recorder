@@ -1,3 +1,4 @@
+import { askForDevices } from "./askForDevices";
 import { wantsCameraLayerAtStart } from "../teleprompter/prompterRules";
 import { getPipLayers, openPipLayer } from "../teleprompter/prompterWindow";
 
@@ -40,6 +41,8 @@ const beginStreaming = (state, source) => {
 
 // A new recording destroys one still unsaved in an editor tab, so confirm first.
 export const beginRecording = async (state, source) => {
+  // Clapper: Chrome's camera/microphone question comes here, after Record, and only when not answered yet
+  if (!(await askForDevices(state))) return;
   let unsaved = null;
   try {
     unsaved = await chrome.runtime.sendMessage({

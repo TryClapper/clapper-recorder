@@ -60,6 +60,7 @@ const focusTabBeforeRegionPicker = (state) =>
 // Anything else (a busy or still-waking device) is worth another pass.
 const PERMISSION_TERMINAL_ERRORS = new Set([
   "NotAllowedError",
+  "NotAsked", // Clapper: only checked, the person hasn't pressed Record yet
   "NotFoundError",
   "SecurityError",
   "OverconstrainedError",

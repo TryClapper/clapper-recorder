@@ -39,7 +39,7 @@ const RecordingType = (props) => {
   // and the user can't grant it), so show a toast instead of the modal.
   // Clapper: ask Chrome for the camera and microphone (its prompt shows if it still can); a refusal is
   // explained by PermissionHelp above
-  const openPermissionsModal = () => {
+  const openPermissionsModal = (kind) => {
     if (contentState.sitePermissionsBlocked) {
       contentState.openWarning?.(
         chrome.i18n.getMessage("cameraMicBlockedTitle"),
@@ -49,7 +49,7 @@ const RecordingType = (props) => {
       );
       return;
     }
-    setContentState((prev) => ({ ...prev, permissionsAsk: (prev.permissionsAsk || 0) + 1 }));
+    setContentState((prev) => ({ ...prev, permissionsAskFor: { [kind]: true }, permissionsAsk: (prev.permissionsAsk || 0) + 1 }));
   };
 
   useEffect(() => {
@@ -148,7 +148,7 @@ const RecordingType = (props) => {
         )}
       <PermissionHelp />
       {!contentState.cameraPermission && !contentState.cameraRefused && (
-        <button className="permission-button" onClick={openPermissionsModal}>
+        <button className="permission-button" onClick={() => openPermissionsModal("camera")}>
           <img src={CameraOffBlue} />
           <span>{chrome.i18n.getMessage("allowCameraAccessButton")}</span>
         </button>
@@ -183,7 +183,7 @@ const RecordingType = (props) => {
         )}
 
       {!contentState.microphonePermission && !contentState.microphoneRefused && (
-        <button className="permission-button" onClick={openPermissionsModal}>
+        <button className="permission-button" onClick={() => openPermissionsModal("microphone")}>
           <img src={MicOffBlue} />
           <span>{chrome.i18n.getMessage("allowMicrophoneAccessButton")}</span>
         </button>
@@ -191,7 +191,8 @@ const RecordingType = (props) => {
       {contentState.microphonePermission && (
         <Dropdown type="mic" shadowRef={props.shadowRef} />
       )}
-      {((!contentState.isLoggedIn &&
+      {Boolean(contentState.permissionsResponses) &&
+        ((!contentState.isLoggedIn &&
         contentState.microphonePermission &&
         contentState.defaultAudioInput != "none" &&
         contentState.micActive) ||
@@ -309,7 +310,8 @@ const RecordingType = (props) => {
         onClick={startStreaming}
         disabled={
           contentState.pendingRecording ||
-          ((!contentState.cameraPermission || !contentState.cameraActive) &&
+          // not asked yet: pressing Record asks
+          ((contentState.cameraPermission ? !contentState.cameraActive : contentState.cameraRefused) &&
             contentState.recordingType === "camera")
         }
       >
@@ -322,7 +324,7 @@ const RecordingType = (props) => {
         <span className="main-button-label">
           {contentState.pendingRecording
             ? chrome.i18n.getMessage("recordButtonInProgressLabel")
-            : (!contentState.cameraPermission || !contentState.cameraActive) &&
+            : (contentState.cameraPermission ? !contentState.cameraActive : contentState.cameraRefused) &&
               contentState.recordingType === "camera"
             ? chrome.i18n.getMessage("recordButtonNoCameraLabel")
             : contentState.multiMode && contentState.multiSceneCount > 0

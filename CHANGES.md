@@ -43,6 +43,9 @@ Forked from Screenity at commit `e9abefc` (version 4.8.2), 2026-11-26.
 
 ## Camera and microphone
 
+- Asked for when a signed-in person presses Record (or Allow / Try again), never when the panel opens. Opening the
+  panel only checks what Chrome already allows. The camera bubble, mic meter and toolbar aren't drawn signed out,
+  and the bubble and meter wait for Chrome's answer. Signed out, closing the panel closes everything.
 - Asked for only once signed in (sign-in first, then Chrome's camera/mic question), and one question at a time.
 - Refused: the panel says which device, why it matters, how to allow it (Open settings), Try again; it checks
   again when you come back to the tab. Screenity's "Check your permissions" modal and its "Don't show again" are gone.

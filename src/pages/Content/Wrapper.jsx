@@ -29,7 +29,7 @@ import CursorModes from "./utils/CursorModes";
 import { contentStateContext } from "./context/ContentState";
 
 import { startClickTracking } from "./cursor/trackClicks";
-import { isSignedInToClapper, onClapperAccount } from "./utils/clapperSession";
+import { clapperAccountKnown, isSignedInToClapper, onClapperAccount } from "./utils/clapperSession";
 
 const RecordingLoader = () => {
   const label = chrome.i18n.getMessage("preparingLabel") || "Preparing...";
@@ -257,6 +257,7 @@ const Wrapper = () => {
     }));
   }, [regionCaptureRef.current]);
 
+  const lastAskRef = useRef(0);
   const [signedIn, setSignedIn] = useState(isSignedInToClapper());
   useEffect(() => onClapperAccount((a) => setSignedIn(Boolean(a))), []);
 
@@ -283,11 +284,20 @@ const Wrapper = () => {
     const startCount = contentStateRef.current.permissionsResponses || 0;
     let attempts = 0;
     let timer = null;
+    // Clapper: Allow and Try again ask Chrome; opening the panel only checks
+    const { permissionsAsk } = contentStateRef.current;
+    let ask =
+      permissionsAsk && permissionsAsk !== lastAskRef.current
+        ? contentStateRef.current.permissionsAskFor || null
+        : null;
+    lastAskRef.current = permissionsAsk;
 
     const request = () => {
       chrome.runtime.sendMessage({
         type: "screenity-get-permissions",
+        ...(ask ? { ask } : {}),
       });
+      ask = null; // asked once; the retries only check
       attempts += 1;
       timer = setTimeout(retry, 1200 * attempts);
     };
@@ -324,7 +334,7 @@ const Wrapper = () => {
     if (!contentState.cameraRefused && !contentState.microphoneRefused) return;
     const again = () => {
       if (document.visibilityState !== "visible") return;
-      setContentState((prev) => ({ ...prev, permissionsAsk: (prev.permissionsAsk || 0) + 1 }));
+      setContentState((prev) => ({ ...prev, permissionsAskFor: null, permissionsAsk: (prev.permissionsAsk || 0) + 1 }));
     };
     window.addEventListener("focus", again);
     document.addEventListener("visibilitychange", again);
@@ -338,6 +348,21 @@ const Wrapper = () => {
     contentState.cameraRefused,
     contentState.microphoneRefused,
   ]);
+
+  // Clapper: signed out, closing the panel closes everything
+  useEffect(() => {
+    if (!clapperAccountKnown() || signedIn) return;
+    if (!contentState.showExtension || contentState.showPopup || contentState.recording) return;
+    setContentState((prev) => ({ ...prev, showExtension: false }));
+  }, [signedIn, contentState.showExtension, contentState.showPopup, contentState.recording]);
+
+  // The preview opens the camera, so it waits for a sign-in and for Chrome's answer.
+  const toolsAllowed = signedIn || contentState.recording;
+  const cameraAllowed =
+    toolsAllowed &&
+    !contentState.cameraRefused &&
+    (contentState.recording ||
+      (Boolean(contentState.permissionsResponses) && contentState.cameraPermission));
 
   useEffect(() => {
     let stopTracking = null;
@@ -522,7 +547,8 @@ const Wrapper = () => {
                 !contentState.countdownActive &&
                 !contentState.isCountdownVisible && <RecordingLoader />}
               <Countdown />
-              {contentState.recordingType != "camera" &&
+              {cameraAllowed &&
+                contentState.recordingType != "camera" &&
                 !contentState.onboarding &&
                 !(
                   contentState.isSubscribed === false &&
@@ -531,10 +557,11 @@ const Wrapper = () => {
                 !(!contentState.isLoggedIn && contentState.wasLoggedIn) && (
                   <Camera shadowRef={shadowRef} />
                 )}
-              {contentState.recordingType === "camera" && (
+              {cameraAllowed && contentState.recordingType === "camera" && (
                 <CameraOnly shadowRef={shadowRef} />
               )}
-              {!(contentState.hideToolbar && contentState.hideUI) &&
+              {toolsAllowed &&
+                !(contentState.hideToolbar && contentState.hideUI) &&
                 !contentState.onboarding &&
                 !(
                   contentState.isSubscribed === false &&

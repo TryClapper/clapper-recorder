@@ -14,7 +14,7 @@ const PermissionHelp = () => {
   const devices = what(camera, mic);
 
   const tryAgain = () =>
-    setContentState((prev) => ({ ...prev, permissionsAsk: (prev.permissionsAsk || 0) + 1 }));
+    setContentState((prev) => ({ ...prev, permissionsAskFor: { camera, microphone: mic }, permissionsAsk: (prev.permissionsAsk || 0) + 1 }));
   const openSettings = () => chrome.runtime.sendMessage({ type: "extension-media-permissions" });
 
   return (

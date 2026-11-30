@@ -1,6 +1,6 @@
 {
   "name": "clapper-recorder",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Clapper Recorder: a free screen recorder for Chrome, built on Screenity.",
   "scripts": {
     "build": "cross-env NODE_ENV=production node utils/build.js",
